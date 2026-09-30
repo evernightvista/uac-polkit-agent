@@ -103,13 +103,13 @@ msgstr "Upplýsingar"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "Í lagi"
+msgid "Yes"
+msgstr "Já"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Hætta við"
+msgid "No"
+msgstr "Nei"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -133,8 +133,8 @@ msgstr "Notandareikningsstýring"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Til að halda áfram skaltu slá inn lykilorð stjórnanda og smella á Í lagi."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Til að halda áfram skaltu slá inn lykilorð stjórnanda og smella á Já."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

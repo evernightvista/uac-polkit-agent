@@ -101,13 +101,13 @@ msgstr "तपशील"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "ठीक आहे"
+msgid "Yes"
+msgstr "होय"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "रद्द करा"
+msgid "No"
+msgstr "नाही"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -131,8 +131,8 @@ msgstr "वापरकर्ता खाते नियंत्रण"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "पुढे चालू ठेवण्यासाठी, प्रशासक गुप्तशब्द टाइप करा आणि नंतर ठीक आहे क्लिक करा."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "पुढे चालू ठेवण्यासाठी, प्रशासक गुप्तशब्द टाइप करा आणि नंतर होय क्लिक करा."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

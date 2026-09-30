@@ -99,13 +99,13 @@ msgstr "Мәліметтер"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "OK"
+msgid "Yes"
+msgstr "Иә"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Айну"
+msgid "No"
+msgstr "Жоқ"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -129,8 +129,8 @@ msgstr "Пайдаланушы есептік жазбаларын бақыла�
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Жалғастыру үшін әкімшінің құпиясөзін енгізіп, OK түймесін басыңыз."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Жалғастыру үшін әкімшінің құпиясөзін енгізіп, Иә түймесін басыңыз."
 
 #
 #, kde-format

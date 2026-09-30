@@ -100,13 +100,13 @@ msgstr "נתונים"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "אישור"
+msgid "Yes"
+msgstr "כן"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "ביטול"
+msgid "No"
+msgstr "לא"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -130,8 +130,8 @@ msgstr "בקרת חשבונות משתמש"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "כדי להמשיך, הזן סיסמת מנהל ולחץ על אישור."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "כדי להמשיך, הזן סיסמת מנהל ולחץ על כן."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

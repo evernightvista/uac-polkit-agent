@@ -99,13 +99,13 @@ msgstr "Detaloj"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "Bone"
+msgid "Yes"
+msgstr "Jes"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Nuligi"
+msgid "No"
+msgstr "Ne"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -129,8 +129,8 @@ msgstr "Uzantokonta Kontrolo"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Por daŭrigi, tajpu administrantan pasvorton kaj alklaku Bone."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Por daŭrigi, tajpu administrantan pasvorton kaj alklaku Jes."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

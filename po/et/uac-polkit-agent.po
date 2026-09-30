@@ -100,13 +100,13 @@ msgstr "Üksikasjad"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "OK"
+msgid "Yes"
+msgstr "Jah"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Loobu"
+msgid "No"
+msgstr "Ei"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -130,8 +130,8 @@ msgstr "Kasutajakontode kontroll"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Jätkamiseks sisestage administraatori parool ja klõpsake nuppu OK."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Jätkamiseks sisestage administraatori parool ja klõpsake nuppu Jah."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

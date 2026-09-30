@@ -99,13 +99,13 @@ msgstr "Butiran"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "OK"
+msgid "Yes"
+msgstr "Ya"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, fuzzy, kde-format
-msgid "Cancel"
-msgstr "Batal"
+msgid "No"
+msgstr "Tidak"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, fuzzy, kde-format
@@ -129,8 +129,8 @@ msgstr "Kawalan Akaun Pengguna"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Untuk meneruskan, taip kata laluan pentadbir, dan kemudian klik OK."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Untuk meneruskan, taip kata laluan pentadbir, dan kemudian klik Ya."
 
 #, fuzzy, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

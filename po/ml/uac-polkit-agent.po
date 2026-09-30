@@ -100,13 +100,13 @@ msgstr "വിശദാംശങ്ങൾ"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "ശരി"
+msgid "Yes"
+msgstr "അതെ"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "റദ്ദാക്കുക"
+msgid "No"
+msgstr "ഇല്ല"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -130,8 +130,8 @@ msgstr "ഉപയോക്തൃ അക്കൗണ്ട് നിയന്ത�
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "തുടരാൻ, അഡ്മിനിസ്ട്രേറ്റർ പാസ്‌വേഡ് ടൈപ്പ് ചെയ്ത് ശരി ക്ലിക്ക് ചെയ്യുക."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "തുടരാൻ, അഡ്മിനിസ്ട്രേറ്റർ പാസ്‌വേഡ് ടൈപ്പ് ചെയ്ത് അതെ ക്ലിക്ക് ചെയ്യുക."
 
 #, kde-format
 #~ msgctxt "EMAIL OF TRANSLATORS"

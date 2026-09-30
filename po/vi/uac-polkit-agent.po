@@ -101,13 +101,13 @@ msgstr "Chi tiết"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "OK"
+msgid "Yes"
+msgstr "Có"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Hủy"
+msgid "No"
+msgstr "Không"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -131,8 +131,8 @@ msgstr "Kiểm soát tài khoản người dùng"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Để tiếp tục, hãy nhập mật khẩu quản trị viên, rồi bấm OK."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Để tiếp tục, hãy nhập mật khẩu quản trị viên, rồi bấm Có."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

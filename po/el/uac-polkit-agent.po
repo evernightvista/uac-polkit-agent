@@ -100,13 +100,13 @@ msgstr "Λεπτομέρειες"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "Εντάξει"
+msgid "Yes"
+msgstr "Ναι"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Ακύρωση"
+msgid "No"
+msgstr "Όχι"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -130,7 +130,7 @@ msgstr "Έλεγχος λογαριασμών χρηστών"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
+msgid "To continue, type an administrator password, and then click Yes."
 msgstr ""
 "Για να συνεχίσετε, πληκτρολογήστε έναν κωδικό πρόσβασης διαχειριστή και "
 "κάντε κλικ στο Εντάξει."

@@ -102,13 +102,13 @@ msgstr "Nadrobnosće"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "W porjadku"
+msgid "Yes"
+msgstr "Haj"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Přetorhnyć"
+msgid "No"
+msgstr "Ně"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -132,7 +132,7 @@ msgstr "Kontrola wužiwarskich kontow"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
+msgid "To continue, type an administrator password, and then click Yes."
 msgstr ""
 "Zo dalšim předźěłanjem zapodajće administratorowe hesło a klikńće na W "
 "porjadku."

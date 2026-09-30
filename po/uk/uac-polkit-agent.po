@@ -102,13 +102,13 @@ msgstr "Подробиці"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "Гаразд"
+msgid "Yes"
+msgstr "Так"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Скасувати"
+msgid "No"
+msgstr "Ні"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -132,8 +132,8 @@ msgstr "Контроль облікових записів користувач�
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Щоб продовжити, введіть пароль адміністратора та натисніть Гаразд."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Щоб продовжити, введіть пароль адміністратора та натисніть Так."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

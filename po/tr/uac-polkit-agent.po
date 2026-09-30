@@ -103,13 +103,13 @@ msgstr "Ayrıntılar"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "Tamam"
+msgid "Yes"
+msgstr "Evet"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "İptal"
+msgid "No"
+msgstr "Hayır"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -133,8 +133,8 @@ msgstr "Kullanıcı Hesabı Denetimi"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Devam etmek için bir yönetici parolası yazın ve ardından Tamam'a tıklayın."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Devam etmek için bir yönetici parolası yazın ve ardından Evet'a tıklayın."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

@@ -97,13 +97,13 @@ msgstr "자세히"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "확인"
+msgid "Yes"
+msgstr "예"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "취소"
+msgid "No"
+msgstr "아니요"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -127,8 +127,8 @@ msgstr "사용자 계정 컨트롤"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "계속하려면 관리자 암호를 입력한 다음 확인을 클릭하십시오."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "계속하려면 관리자 암호를 입력한 다음 예를 클릭하십시오."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

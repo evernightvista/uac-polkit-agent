@@ -99,13 +99,13 @@ msgstr "Detaily"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "OK"
+msgid "Yes"
+msgstr "Áno"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Zrušiť"
+msgid "No"
+msgstr "Nie"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -129,8 +129,8 @@ msgstr "Riadenie používateľských účtov"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Ak chcete pokračovať, zadajte heslo správcu a potom kliknite na tlačidlo OK."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Ak chcete pokračovať, zadajte heslo správcu a potom kliknite na tlačidlo Áno."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

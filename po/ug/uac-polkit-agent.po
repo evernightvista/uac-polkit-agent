@@ -100,13 +100,13 @@ msgstr "تەپسىلات"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "ماقۇل"
+msgid "Yes"
+msgstr "ھەئە"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "ئەمەلدىن قالدۇر"
+msgid "No"
+msgstr "ياق"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -130,8 +130,8 @@ msgstr "ئىشلەتكۈچى ھېسابات كونترولى"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "داۋاملاشتۇرۇش ئۈچۈن، باشقۇرغۇچى پارولىنى كىرگۈزۈپ، ئاندىن ماقۇل نى چېكىڭ."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "داۋاملاشتۇرۇش ئۈچۈن، باشقۇرغۇچى پارولىنى كىرگۈزۈپ، ئاندىن ھەئە نى چېكىڭ."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

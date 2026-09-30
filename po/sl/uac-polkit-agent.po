@@ -100,13 +100,13 @@ msgstr "Podrobnosti"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "V redu"
+msgid "Yes"
+msgstr "Da"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Prekliči"
+msgid "No"
+msgstr "Ne"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -130,8 +130,8 @@ msgstr "Nadzor uporabniških računov"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Za nadaljevanje vnesite skrbniško geslo in kliknite V redu."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Za nadaljevanje vnesite skrbniško geslo in kliknite Da."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

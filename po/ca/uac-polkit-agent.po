@@ -106,13 +106,13 @@ msgstr "Detalls"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "D'acord"
+msgid "Yes"
+msgstr "Sí"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Cancel·la"
+msgid "No"
+msgstr "No"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -136,7 +136,7 @@ msgstr "Control de comptes d'usuari"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
+msgid "To continue, type an administrator password, and then click Yes."
 msgstr ""
 "Per continuar, escriviu una contrasenya d'administrador i feu clic a "
 "«D'acord»."

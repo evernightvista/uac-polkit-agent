@@ -98,13 +98,13 @@ msgstr "Detallies"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "OK"
+msgid "Yes"
+msgstr "Yes"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Anullar"
+msgid "No"
+msgstr "No"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -128,8 +128,8 @@ msgstr "Control de contes de usator"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Pro continuar, scri un contrasigne de administrator e clica sur OK."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Pro continuar, scri un contrasigne de administrator e clica sur Yes."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

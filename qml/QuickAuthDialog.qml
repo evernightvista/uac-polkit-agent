@@ -293,7 +293,7 @@ Kirigami.AbstractApplicationWindow {
                 QQC2.Label {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
-                    text: i18n("To continue, type an administrator password, and then click OK.")
+                    text: i18n("To continue, type an administrator password, and then click Yes.")
                     color: themeTextColor
                 }
 
@@ -645,7 +645,7 @@ Kirigami.AbstractApplicationWindow {
                     radius: 10
                 }
                 contentItem: Text {
-                    text: i18n("OK")
+                    text: i18n("Yes")
                     font: okButton.font
                     color: okButton.down ? accentTextColor : (okButton.hovered ? accentTextColor : themeTextColor)
                     verticalAlignment: Text.AlignVCenter
@@ -668,7 +668,7 @@ Kirigami.AbstractApplicationWindow {
                     radius: 10
                 }
                 contentItem: Text {
-                    text: i18n("Cancel")
+                    text: i18n("No")
                     font: cancelButton.font
                     color: cancelButton.down ? accentTextColor : (cancelButton.hovered ? accentTextColor : themeTextColor)
                     verticalAlignment: Text.AlignVCenter

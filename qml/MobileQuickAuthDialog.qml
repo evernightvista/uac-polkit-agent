@@ -182,13 +182,13 @@ MobileDialogWindow {
 
             // TODO: I'm not using a DialogButtonBox right now since there is weird extra padding right on the component, is there a way to fix that?
             QQC2.Button {
-                text: i18n("OK")
+                text: i18n("Yes")
                 icon.name: "dialog-ok"
                 onClicked: root.accept()
             }
 
             QQC2.Button {
-                text: i18n("Cancel")
+                text: i18n("No")
                 icon.name: "dialog-cancel"
                 onClicked: root.reject()
             }

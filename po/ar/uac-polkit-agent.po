@@ -98,13 +98,13 @@ msgstr "التفاصيل"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "حسنًا"
+msgid "Yes"
+msgstr "نعم"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "ألغ"
+msgid "No"
+msgstr "لا"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -128,8 +128,8 @@ msgstr "التحكم في حساب المستخدم"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "للمتابعة، اكتب كلمة مرور المسؤول، ثم انقر فوق حسنًا."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "للمتابعة، اكتب كلمة مرور المسؤول، ثم انقر فوق نعم."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

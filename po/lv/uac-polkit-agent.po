@@ -99,13 +99,13 @@ msgstr "Informācija"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "Labi"
+msgid "Yes"
+msgstr "Jā"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Atcelt"
+msgid "No"
+msgstr "Nē"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -129,8 +129,8 @@ msgstr "Lietotāja konta kontrole"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Lai turpinātu, ievadiet administratora paroli un noklikšķiniet uz Labi."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Lai turpinātu, ievadiet administratora paroli un noklikšķiniet uz Jā."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

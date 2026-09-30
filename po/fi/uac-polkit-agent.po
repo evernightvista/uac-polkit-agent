@@ -104,13 +104,13 @@ msgstr "Yksityiskohdat"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "OK"
+msgid "Yes"
+msgstr "Kyllä"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Peru"
+msgid "No"
+msgstr "Ei"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -134,8 +134,8 @@ msgstr "Käyttäjätilien valvonta"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
-msgstr "Jatka kirjoittamalla järjestelmänvalvojan salasana ja napsauttamalla OK."
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Jatka kirjoittamalla järjestelmänvalvojan salasana ja napsauttamalla Kyllä."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

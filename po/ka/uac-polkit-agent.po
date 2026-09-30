@@ -100,13 +100,13 @@ msgstr "დეტალები"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
+msgid "Yes"
 msgstr "დიახ"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "გაუქმება"
+msgid "No"
+msgstr "არა"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -130,7 +130,7 @@ msgstr "მომხმარებლის ანგარიშების �
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
+msgid "To continue, type an administrator password, and then click Yes."
 msgstr "გასაგრძელებლად შეიყვანეთ ადმინისტრატორის პაროლი და დააწკაპუნეთ დიახ-ზე."
 
 #, kde-format

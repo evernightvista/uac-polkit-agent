@@ -102,13 +102,13 @@ msgstr "Detalles"
 
 #: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
 #, kde-format
-msgid "OK"
-msgstr "Aceptar"
+msgid "Yes"
+msgstr "Sí"
 
 #: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
 #, kde-format
-msgid "Cancel"
-msgstr "Cancelar"
+msgid "No"
+msgstr "No"
 
 #: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
 #, kde-format
@@ -132,7 +132,7 @@ msgstr "Control de cuentas de usuario"
 
 #: qml/QuickAuthDialog.qml:271
 #, kde-format
-msgid "To continue, type an administrator password, and then click OK."
+msgid "To continue, type an administrator password, and then click Yes."
 msgstr ""
 "Para continuar, escriba una contraseña de administrador y después haga clic en"
 " Aceptar."
