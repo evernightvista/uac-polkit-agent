@@ -1,6 +1,6 @@
 Name:           uac-polkit-agent
 Version:        45.0.0
-Release:        4%{?dist}
+Release:        5%{?dist}
 Summary:        UAC-style Polkit authentication agent for AeroShell
 
 License:        GPL-2.0-or-later
@@ -88,6 +88,8 @@ if [ $1 -eq 0 ]; then
 fi
 
 %changelog
+* Tue Dec 22 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-5
+- Add Fprintd and howdy prompt support
 
 * Wed Sep 30 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-4
 - Update UAC Button UI and notifyrc file
