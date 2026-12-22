@@ -7,10 +7,15 @@
 
 #include <QDBusConnection>
 #include <QDebug>
+#include <QFileInfo>
 #include <QGuiApplication>
+#include <QProcess>
 #include <QQmlEngine>
+#include <QStringList>
+#include <QTimer>
 
 #include <KLocalizedString>
+#include <KUser>
 #include <KWindowSystem>
 #include <KX11Extras>
 
@@ -26,9 +31,70 @@
 #include "policykitlistener.h"
 #include "polkit1authagentadaptor.h"
 
+namespace
+{
+
+// unix_chkpwd is the setuid/setgid helper pam_unix uses for unprivileged
+// password checks. Calling it lets the agent verify a password in parallel
+// with the PAM session that may be blocked waiting on fprintd/howdy.
+QString unixChkpwdPath()
+{
+    static const QString path = [] {
+        const QStringList candidates = {
+            QStringLiteral("/usr/sbin/unix_chkpwd"),
+            QStringLiteral("/sbin/unix_chkpwd"),
+            QStringLiteral("/usr/bin/unix_chkpwd"),
+            QStringLiteral("/usr/libexec/unix_chkpwd"),
+        };
+        for (const QString &candidate : candidates) {
+            const QFileInfo info(candidate);
+            // Only trust a root-owned helper from a fixed path.
+            if (info.isFile() && info.isExecutable() && info.ownerId() == 0) {
+                return candidate;
+            }
+        }
+        return QString();
+    }();
+    return path;
+}
+
+bool isCurrentUserIdentity(const PolkitQt1::Identity &identity)
+{
+    static const QString prefix = QStringLiteral("unix-user:");
+    const QString id = identity.toString();
+    return id.startsWith(prefix) && id.mid(prefix.size()) == KUser().loginName();
+}
+
+// Checks that the account exists in the local password database and that it
+// has not expired, using the same helper pam_unix relies on. Users coming from
+// SSSD/LDAP are left to PAM, since unix_chkpwd cannot verify their passwords.
+bool localPasswordDatabaseHasUser(const QString &login)
+{
+    const QString helper = unixChkpwdPath();
+    if (helper.isEmpty() || login.isEmpty()) {
+        return false;
+    }
+
+    QProcess process;
+    process.start(helper, {login, QStringLiteral("chkexpiry")});
+    if (!process.waitForFinished(1000)) {
+        process.kill();
+        process.waitForFinished();
+        return false;
+    }
+
+    return process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
+}
+
+} // namespace
+
 PolicyKitListener::PolicyKitListener(QObject *parent)
     : Listener(parent)
     , m_inProgress(false)
+    , m_gainedAuthorization(false)
+    , m_wasCancelled(false)
+    , m_numTries(0)
+    , m_result(nullptr)
     , m_selectedUser(nullptr)
 {
     (void)new Polkit1AuthAgentAdaptor(this);
@@ -106,6 +172,9 @@ void PolicyKitListener::initiateAuthentication(const QString &actionId,
     m_session.clear();
 
     m_inProgress = true;
+    m_passwordTries = 0;
+    m_sessionRequestedPassword = false;
+    stopPasswordCheck();
 
     const QString parentHandle = m_windowHandles.value(actionId);
     const QString activationToken = m_activationTokens.value(actionId);
@@ -120,6 +189,15 @@ void PolicyKitListener::initiateAuthentication(const QString &actionId,
     connect(m_dialog.data(), SIGNAL(rejected()), SLOT(dialogCanceled()));
     connect(m_dialog.data(), SIGNAL(userSelected()), SLOT(userSelected()));
 
+    if (identities.length() == 1) {
+        m_selectedUser = identities[0];
+    } else {
+        m_selectedUser = m_dialog.data()->adminUserSelected();
+    }
+
+    m_numTries = 0;
+    updateBiometricAvailability();
+
     m_dialog->show();
 
     if (KWindowSystem::isPlatformWayland()) {
@@ -130,14 +208,26 @@ void PolicyKitListener::initiateAuthentication(const QString &actionId,
         KX11Extras::forceActiveWindow(m_dialog->windowHandle()->winId());
     }
 
-    if (identities.length() == 1) {
-        m_selectedUser = identities[0];
-    } else {
-        m_selectedUser = m_dialog.data()->adminUserSelected();
-    }
-
-    m_numTries = 0;
+    updatePasswordMode();
     tryAgain();
+}
+
+bool PolicyKitListener::updateBiometricAvailability()
+{
+    m_pamBiometrics = QuickAuthDialog::pamBiometricsConfigured();
+    if (!m_dialog.isNull()) {
+        m_dialog->setBiometricAvailable(m_pamBiometrics);
+    }
+    return m_pamBiometrics;
+}
+
+void PolicyKitListener::updatePasswordMode()
+{
+    const QString login = KUser().loginName();
+    m_localPasswordMode = !m_dialog.isNull() && m_dialog->biometricAvailable() && !login.isEmpty()
+        && !QuickAuthDialog::pamStackUsesAdditionalFactors() && isCurrentUserIdentity(m_selectedUser) && localPasswordDatabaseHasUser(login);
+    m_sessionRequestedPassword = false;
+    m_passwordTries = 0;
 }
 
 void PolicyKitListener::handleParentWindow(const QString &action, const QString &handle)
@@ -182,6 +272,8 @@ void PolicyKitListener::finishObtainPrivilege()
 {
     qDebug() << "Finishing obtaining privileges";
 
+    stopPasswordCheck();
+
     // Number of tries increase only when some user is selected
     if (m_selectedUser.isValid()) {
         m_numTries++;
@@ -201,9 +293,12 @@ void PolicyKitListener::finishObtainPrivilege()
     }
 
     if (!m_session.isNull()) {
-        m_session.data()->result()->setCompleted();
-        m_session.data()->deleteLater();
-    } else {
+        m_session->disconnect(this);
+        m_session->cancel();
+        m_session->result()->setCompleted();
+        m_session->deleteLater();
+        m_session = nullptr;
+    } else if (m_result) {
         m_result->setCompleted();
     }
 
@@ -234,6 +329,15 @@ void PolicyKitListener::cancelAuthentication()
 void PolicyKitListener::request(const QString &request, bool echo)
 {
     qDebug() << "Request: " << request << " echo: " << echo;
+
+    m_sessionRequestedPassword = true;
+
+    // In parallel mode the dialog owns the password field; PAM reaching its
+    // password prompt must not clear what the user typed.
+    if (m_localPasswordMode) {
+        return;
+    }
+
     if (!m_dialog.isNull()) {
         m_dialog.data()->request(request, echo);
     }
@@ -242,6 +346,38 @@ void PolicyKitListener::request(const QString &request, bool echo)
 void PolicyKitListener::completed(bool gainedAuthorization)
 {
     qDebug() << "Completed: " << gainedAuthorization;
+
+    if (!m_inProgress || m_wasCancelled) {
+        return;
+    }
+
+    if (m_localPasswordMode && m_passwordResponsePending) {
+        m_passwordResponsePending = false;
+        if (!gainedAuthorization) {
+            passwordVerificationFinished(false, QString());
+            return;
+        }
+    }
+
+    if (m_localPasswordMode && !gainedAuthorization) {
+        // The PAM session is only used for biometrics here. Keep the dialog
+        // open so the password path stays available, and re-arm biometrics a
+        // few times before giving up on them.
+        m_numTries++;
+        if (!m_dialog.isNull()) {
+            m_dialog.data()->showBiometricError();
+        }
+
+        if (m_numTries < 3) {
+            restartSession();
+        } else if (!m_session.isNull()) {
+            m_session->disconnect(this);
+            m_session->cancel();
+            m_session->deleteLater();
+            m_session = nullptr;
+        }
+        return;
+    }
 
     m_gainedAuthorization = gainedAuthorization;
 
@@ -268,8 +404,23 @@ void PolicyKitListener::dialogAccepted()
 {
     qDebug() << "Dialog accepted";
 
-    if (!m_session.isNull() && !m_dialog.isNull()) {
-        m_session.data()->setResponse(m_dialog.data()->password());
+    if (m_dialog.isNull()) {
+        return;
+    }
+
+    const QString password = m_dialog.data()->password();
+
+    if (m_localPasswordMode) {
+        // Pre-check the password locally, then authorize through a dedicated
+        // polkit PAM session running alongside the biometric session.
+        if (!m_passwordCheckRunning && !password.isEmpty()) {
+            verifyPassword(password);
+        }
+        return;
+    }
+
+    if (!m_session.isNull()) {
+        m_session.data()->setResponse(password);
     }
 }
 
@@ -291,10 +442,196 @@ void PolicyKitListener::userSelected()
         return;
     }
     m_selectedUser = m_dialog.data()->adminUserSelected();
+    stopPasswordCheck();
+    updateBiometricAvailability();
+    updatePasswordMode();
+    m_numTries = 0;
+    m_dialog.data()->resetPassword();
     // If some user is selected we must destroy existing session
     if (!m_session.isNull()) {
-        m_session.data()->deleteLater();
+        m_session->disconnect(this);
+        m_session->cancel();
+        m_session->deleteLater();
+        m_session = nullptr;
     }
+    tryAgain();
+}
+
+void PolicyKitListener::verifyPassword(const QString &password)
+{
+    const QString helper = unixChkpwdPath();
+    if (helper.isEmpty()) {
+        // No helper available: let a polkit PAM session verify the password.
+        finishPasswordAuthentication(password);
+        return;
+    }
+
+    m_passwordCheckRunning = true;
+
+    auto *process = new QProcess(this);
+    m_passwordProcess = process;
+
+    connect(process, &QProcess::started, process, [process, password] {
+        // pam_unix feeds the helper a NUL-terminated password.
+        process->write(password.toUtf8());
+        process->write("\0", 1);
+        process->closeWriteChannel();
+    });
+
+    connect(process, QOverload<int, QProcess::ExitStatus>::of(&QProcess::finished), this,
+            [this, process, password](int exitCode, QProcess::ExitStatus exitStatus) {
+                process->deleteLater();
+                if (m_passwordProcess == process) {
+                    m_passwordProcess = nullptr;
+                }
+                m_passwordCheckRunning = false;
+
+                if (exitStatus != QProcess::NormalExit) {
+                    // The helper crashed or was killed; let PAM handle it.
+                    finishPasswordAuthentication(password);
+                    return;
+                }
+
+                if (exitCode == 9 || exitCode == 10) {
+                    // The account is not in the local password database (for
+                    // example an SSSD user); hand the password to PAM instead.
+                    finishPasswordAuthentication(password);
+                    return;
+                }
+
+                passwordVerificationFinished(exitCode == 0, password);
+            });
+
+    connect(process, &QProcess::errorOccurred, this, [this, process, password](QProcess::ProcessError error) {
+        if (error != QProcess::FailedToStart) {
+            return;
+        }
+        process->deleteLater();
+        if (m_passwordProcess == process) {
+            m_passwordProcess = nullptr;
+        }
+        m_passwordCheckRunning = false;
+        finishPasswordAuthentication(password);
+    });
+
+    QTimer::singleShot(10000, process, [process] {
+        if (process->state() != QProcess::NotRunning) {
+            process->kill();
+        }
+    });
+
+    process->start(helper, {KUser().loginName(), QStringLiteral("nonull")});
+}
+
+void PolicyKitListener::passwordVerificationFinished(bool success, const QString &password)
+{
+    if (!m_inProgress) {
+        return;
+    }
+
+    if (success) {
+        finishPasswordAuthentication(password);
+        return;
+    }
+
+    m_passwordCheckRunning = false;
+    m_passwordResponsePending = false;
+    m_passwordTries++;
+    if (!m_dialog.isNull()) {
+        m_dialog.data()->authenticationFailure();
+    }
+
+    if (m_passwordTries >= 3) {
+        m_wasCancelled = true;
+        finishObtainPrivilege();
+        return;
+    }
+
+    // PAM already moved past biometrics and asked for a password; recreate the
+    // session so fingerprint/face authentication becomes available again.
+    if (m_sessionRequestedPassword) {
+        restartSession();
+    }
+}
+
+void PolicyKitListener::finishPasswordAuthentication(const QString &password)
+{
+    if (!m_inProgress || m_wasCancelled || !m_passwordSession.isNull()) {
+        return;
+    }
+
+    m_passwordCheckRunning = true;
+
+    // If the biometric PAM session is already waiting for a password, it can
+    // complete the authorization immediately without starting another helper.
+    if (m_sessionRequestedPassword && !m_session.isNull()) {
+        m_passwordResponsePending = true;
+        m_session->setResponse(password);
+        return;
+    }
+
+    // Keep the biometric session running and use a second trusted polkit
+    // helper for the password. In particular, the original helper may still
+    // hold the fingerprint reader or camera, allowing this PAM stack to reach
+    // its password prompt without waiting for the biometric operation.
+    qDebug() << "Starting polkit password session";
+    auto *session = new Session(m_selectedUser, m_cookie, m_result);
+    m_passwordSession = session;
+
+    connect(session, &Session::request, this, [this, session, password](const QString &, bool) {
+        if (m_passwordSession == session) {
+            session->setResponse(password);
+        }
+    });
+    connect(session, &Session::showError, this, &PolicyKitListener::showError);
+    connect(session, &Session::showInfo, this, &PolicyKitListener::showInfo);
+    connect(session, &Session::completed, this, [this, session](bool gainedAuthorization) {
+        if (m_passwordSession != session || !m_inProgress || m_wasCancelled) {
+            return;
+        }
+
+        if (gainedAuthorization) {
+            m_gainedAuthorization = true;
+            finishObtainPrivilege();
+            return;
+        }
+
+        session->disconnect(this);
+        session->deleteLater();
+        m_passwordSession = nullptr;
+        passwordVerificationFinished(false, QString());
+    });
+
+    session->initiate();
+}
+
+void PolicyKitListener::stopPasswordCheck()
+{
+    if (m_passwordProcess) {
+        m_passwordProcess->disconnect(this);
+        m_passwordProcess->kill();
+        m_passwordProcess->deleteLater();
+        m_passwordProcess = nullptr;
+    }
+    if (!m_passwordSession.isNull()) {
+        m_passwordSession->disconnect(this);
+        m_passwordSession->cancel();
+        m_passwordSession->deleteLater();
+        m_passwordSession = nullptr;
+    }
+    m_passwordCheckRunning = false;
+    m_passwordResponsePending = false;
+}
+
+void PolicyKitListener::restartSession()
+{
+    if (!m_session.isNull()) {
+        m_session->disconnect(this);
+        m_session->cancel();
+        m_session->deleteLater();
+        m_session = nullptr;
+    }
+    m_sessionRequestedPassword = false;
     tryAgain();
 }
 

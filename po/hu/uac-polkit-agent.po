@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-03-04 18:33+0100\n"
+"POT-Creation-Date: 2026-12-22 11:21+0800\n"
 "PO-Revision-Date: 2024-01-25 11:07+0100\n"
 "Last-Translator: Kristof Kiszel <ulysses@fsf.hu>\n"
 "Language-Team: Hungarian <kde-l10n-hu@kde.org>\n"
@@ -15,125 +15,139 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 24.01.90\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
+"X-Generator: Lokalize 24.01.90\n"
 
-#: IdentitiesModel.cpp:27
+#: qml/QuickAuthDialog.qml:17
+#, kde-format
+msgid "User Account Control"
+msgstr "Felhasználói fiókok felügyelete"
+
+#: qml/QuickAuthDialog.qml:244 qml/MobileQuickAuthDialog.qml:220
+#, kde-format
+msgid "ID:"
+msgstr "Azonosító:"
+
+#: qml/QuickAuthDialog.qml:258 qml/MobileQuickAuthDialog.qml:224
+#, kde-format
+msgid "Vendor:"
+msgstr "Gyártó:"
+
+#: qml/QuickAuthDialog.qml:281 qml/MobileQuickAuthDialog.qml:216
+#, kde-format
+msgid "Action:"
+msgstr "Művelet:"
+
+#: qml/QuickAuthDialog.qml:312 qml/MobileQuickAuthDialog.qml:172
+#, kde-format
+msgid ""
+"To continue, type an administrator password and then click Yes, or complete "
+"the biometric authentication to continue."
+msgstr ""
+"A folytatáshoz írjon be egy rendszergazdai jelszót, majd kattintson az Igen "
+"gombra, vagy végezze el a biometrikus hitelesítést."
+
+#: qml/QuickAuthDialog.qml:313
+#, kde-format
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr ""
+"A folytatáshoz írjon be egy rendszergazdai jelszót, majd kattintson az OK "
+"gombra."
+
+#: qml/QuickAuthDialog.qml:483 qml/MobileQuickAuthDialog.qml:152
+#, kde-format
+msgid "Switch…"
+msgstr "Váltás…"
+
+#: qml/QuickAuthDialog.qml:580 qml/MobileQuickAuthDialog.qml:182
+#, kde-format
+msgid "Password…"
+msgstr "Jelszó…"
+
+#: qml/QuickAuthDialog.qml:616 qml/MobileQuickAuthDialog.qml:64
+#, kde-format
+msgid "Biometric authentication failed, please try again."
+msgstr "A biometrikus hitelesítés nem sikerült, próbálja újra."
+
+#: qml/QuickAuthDialog.qml:637 qml/MobileQuickAuthDialog.qml:58
+#, kde-format
+msgid "Authentication failure, please try again."
+msgstr "Hitelesítési hiba, próbálja újra."
+
+#: qml/QuickAuthDialog.qml:681 qml/MobileQuickAuthDialog.qml:200
+#, kde-format
+msgid "Yes"
+msgstr "Igen"
+
+#: qml/QuickAuthDialog.qml:704 qml/MobileQuickAuthDialog.qml:206
+#, kde-format
+msgid "No"
+msgstr "Nem"
+
+#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:114
+#: QuickAuthDialog.cpp:298
+#, kde-format
+msgid "Authentication Required"
+msgstr "Hitelesítés szükséges"
+
+#: qml/MobileQuickAuthDialog.qml:147
+#, kde-format
+msgid "User: %1"
+msgstr "Felhasználó: %1"
+
+#: qml/MobileQuickAuthDialog.qml:190
+#, kde-format
+msgid "Details"
+msgstr "Részletek"
+
+#: main.cpp:55
+#, kde-format
+msgid "(c) 2009 Red Hat, Inc."
+msgstr "(C) Red Hat Inc., 2009"
+
+#: main.cpp:56
+#, kde-format
+msgid "Lukáš Tinkl"
+msgstr "Lukáš Tinkl"
+
+#: main.cpp:56
+#, kde-format
+msgid "Maintainer"
+msgstr "Karbantartó"
+
+#: main.cpp:57
+#, kde-format
+msgid "Jaroslav Reznik"
+msgstr "Jaroslav Reznik"
+
+#: main.cpp:57
+#, kde-format
+msgid "Former maintainer"
+msgstr "Korábbi karbantartó"
+
+#: IdentitiesModel.cpp:25
 #, kde-format
 msgid "Select User"
 msgstr "Felhasználó kiválasztása"
 
-#: IdentitiesModel.cpp:45
+#: IdentitiesModel.cpp:43
 #, kde-format
 msgctxt "%1 is the full user name, %2 is the user login name"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: main.cpp:49
-#, kde-format
-msgid "(c) 2009 Red Hat, Inc."
-msgstr "(C) Red Hat Inc., 2009"
-
-#: main.cpp:50
-#, kde-format
-msgid "Lukáš Tinkl"
-msgstr "Lukáš Tinkl"
-
-#: main.cpp:50
-#, kde-format
-msgid "Maintainer"
-msgstr "Karbantartó"
-
-#: main.cpp:51
-#, kde-format
-msgid "Jaroslav Reznik"
-msgstr "Jaroslav Reznik"
-
-#: main.cpp:51
-#, kde-format
-msgid "Former maintainer"
-msgstr "Korábbi karbantartó"
-
-#: policykitlistener.cpp:90
+#: policykitlistener.cpp:172
 #, kde-format
 msgid "Another client is already authenticating, please try again later."
 msgstr "Egy másik kliens már hitelesít, próbálja meg később."
 
-#: policykitlistener.cpp:97
+#: policykitlistener.cpp:179
 #, kde-format
 msgctxt "Error response when polkit calls us with an empty list of identities"
 msgid "No user to authenticate as. Please check your system configuration."
 msgstr ""
 "Nincs megadva felhasználó a hitelesítéshez. Ellenőrizze a "
 "rendszerbeállításokat."
-
-#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:108
-#: QuickAuthDialog.cpp:115
-#, kde-format
-msgid "Authentication Required"
-msgstr "Hitelesítés szükséges"
-
-#: qml/MobileQuickAuthDialog.qml:57 qml/QuickAuthDialog.qml:357
-#, kde-format
-msgid "Authentication failure, please try again."
-msgstr "Hitelesítési hiba, próbálja újra."
-
-#: qml/MobileQuickAuthDialog.qml:141
-#, kde-format
-msgid "User: %1"
-msgstr "Felhasználó: %1"
-
-#: qml/MobileQuickAuthDialog.qml:146 qml/QuickAuthDialog.qml:325
-#, kde-format
-msgid "Switch…"
-msgstr "Váltás…"
-
-#: qml/MobileQuickAuthDialog.qml:167 qml/QuickAuthDialog.qml:339
-#, kde-format
-msgid "Password…"
-msgstr "Jelszó…"
-
-#: qml/MobileQuickAuthDialog.qml:175
-#, kde-format
-msgid "Details"
-msgstr "Részletek"
-
-#: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
-#, kde-format
-msgid "Yes"
-msgstr "Igen"
-
-#: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
-#, kde-format
-msgid "No"
-msgstr "Nem"
-
-#: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
-#, kde-format
-msgid "Action:"
-msgstr "Művelet:"
-
-#: qml/MobileQuickAuthDialog.qml:205 qml/QuickAuthDialog.qml:215
-#, kde-format
-msgid "ID:"
-msgstr "Azonosító:"
-
-#: qml/MobileQuickAuthDialog.qml:209 qml/QuickAuthDialog.qml:226
-#, kde-format
-msgid "Vendor:"
-msgstr "Gyártó:"
-
-#: qml/QuickAuthDialog.qml:23
-#, kde-format
-msgid "User Account Control"
-msgstr "Felhasználói fiókok felügyelete"
-
-#: qml/QuickAuthDialog.qml:271
-#, kde-format
-msgid "To continue, type an administrator password, and then click Yes."
-msgstr ""
-"A folytatáshoz írjon be egy rendszergazdai jelszót, majd kattintson az OK "
-"gombra."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

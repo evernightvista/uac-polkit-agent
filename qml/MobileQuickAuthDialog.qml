@@ -31,6 +31,7 @@ MobileDialogWindow {
     property string descriptionActionId
     property string descriptionVendorName
     property string descriptionVendorUrl
+    property bool biometricAvailable: false
 
     signal accept()
     signal reject()
@@ -56,6 +57,11 @@ MobileDialogWindow {
         inlineMessage.type = Kirigami.MessageType.Error;
         inlineMessage.text = i18n("Authentication failure, please try again.");
         rejectPassword();
+    }
+
+    function biometricAuthenticationFailure() {
+        inlineMessage.type = Kirigami.MessageType.Error;
+        inlineMessage.text = i18n("Biometric authentication failed, please try again.");
     }
 
     function request() {
@@ -157,6 +163,15 @@ MobileDialogWindow {
             Layout.bottomMargin: Kirigami.Units.smallSpacing
             showCloseButton: true
             visible: text.length !== 0
+        }
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            Layout.bottomMargin: Kirigami.Units.smallSpacing
+            visible: root.biometricAvailable
+            text: i18n("To continue, type an administrator password and then click Yes, or complete the biometric authentication to continue.")
+            wrapMode: Text.Wrap
+            horizontalAlignment: Text.AlignHCenter
         }
 
         Kirigami.PasswordField {

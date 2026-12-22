@@ -10,7 +10,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: polkit-kde-agent-1\n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-03-04 18:33+0100\n"
+"POT-Creation-Date: 2026-12-22 11:21+0800\n"
 "PO-Revision-Date: 2024-01-25 12:27+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
@@ -18,126 +18,140 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"X-Generator: Lokalize 22.12.3\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Accelerator-Marker: &\n"
+"X-Generator: Lokalize 22.12.3\n"
 
-#: IdentitiesModel.cpp:27
+#: qml/QuickAuthDialog.qml:17
+#, kde-format
+msgid "User Account Control"
+msgstr "Control de comptes d'usuari"
+
+#: qml/QuickAuthDialog.qml:244 qml/MobileQuickAuthDialog.qml:220
+#, kde-format
+msgid "ID:"
+msgstr "ID:"
+
+#: qml/QuickAuthDialog.qml:258 qml/MobileQuickAuthDialog.qml:224
+#, kde-format
+msgid "Vendor:"
+msgstr "Proveïdor:"
+
+#: qml/QuickAuthDialog.qml:281 qml/MobileQuickAuthDialog.qml:216
+#, kde-format
+msgid "Action:"
+msgstr "Acció:"
+
+#: qml/QuickAuthDialog.qml:312 qml/MobileQuickAuthDialog.qml:172
+#, kde-format
+msgid ""
+"To continue, type an administrator password and then click Yes, or complete "
+"the biometric authentication to continue."
+msgstr ""
+"Per a continuar, escriu una contrasenya d'administrador i fes clic a «Sí», o "
+"completa l'autenticació biomètrica."
+
+#: qml/QuickAuthDialog.qml:313
+#, kde-format
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr ""
+"Per a continuar, escriu una contrasenya d'administrador i fes clic a "
+"«D'acord»."
+
+#: qml/QuickAuthDialog.qml:483 qml/MobileQuickAuthDialog.qml:152
+#, kde-format
+msgid "Switch…"
+msgstr "Canvia…"
+
+#: qml/QuickAuthDialog.qml:580 qml/MobileQuickAuthDialog.qml:182
+#, kde-format
+msgid "Password…"
+msgstr "Contrasenya…"
+
+#: qml/QuickAuthDialog.qml:616 qml/MobileQuickAuthDialog.qml:64
+#, kde-format
+msgid "Biometric authentication failed, please try again."
+msgstr "No s'ha pogut fer l'autenticació biomètrica, torneu-ho a provar."
+
+#: qml/QuickAuthDialog.qml:637 qml/MobileQuickAuthDialog.qml:58
+#, kde-format
+msgid "Authentication failure, please try again."
+msgstr "No s'ha pogut fer l'autenticació, torneu-ho a provar."
+
+#: qml/QuickAuthDialog.qml:681 qml/MobileQuickAuthDialog.qml:200
+#, kde-format
+msgid "Yes"
+msgstr "Sí"
+
+#: qml/QuickAuthDialog.qml:704 qml/MobileQuickAuthDialog.qml:206
+#, kde-format
+msgid "No"
+msgstr "No"
+
+#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:114
+#: QuickAuthDialog.cpp:298
+#, kde-format
+msgid "Authentication Required"
+msgstr "Es requerix autenticació"
+
+#: qml/MobileQuickAuthDialog.qml:147
+#, kde-format
+msgid "User: %1"
+msgstr "Usuari: %1"
+
+#: qml/MobileQuickAuthDialog.qml:190
+#, kde-format
+msgid "Details"
+msgstr "Detalls"
+
+#: main.cpp:55
+#, kde-format
+msgid "(c) 2009 Red Hat, Inc."
+msgstr "(c) 2009 Red Hat, Inc."
+
+#: main.cpp:56
+#, kde-format
+msgid "Lukáš Tinkl"
+msgstr "Lukáš Tinkl"
+
+#: main.cpp:56
+#, kde-format
+msgid "Maintainer"
+msgstr "Mantenidor"
+
+#: main.cpp:57
+#, kde-format
+msgid "Jaroslav Reznik"
+msgstr "Jaroslav Reznik"
+
+#: main.cpp:57
+#, kde-format
+msgid "Former maintainer"
+msgstr "Mantenidor anterior"
+
+#: IdentitiesModel.cpp:25
 #, kde-format
 msgid "Select User"
 msgstr "Trieu un usuari"
 
-#: IdentitiesModel.cpp:45
+#: IdentitiesModel.cpp:43
 #, kde-format
 msgctxt "%1 is the full user name, %2 is the user login name"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: main.cpp:49
-#, kde-format
-msgid "(c) 2009 Red Hat, Inc."
-msgstr "(c) 2009 Red Hat, Inc."
-
-#: main.cpp:50
-#, kde-format
-msgid "Lukáš Tinkl"
-msgstr "Lukáš Tinkl"
-
-#: main.cpp:50
-#, kde-format
-msgid "Maintainer"
-msgstr "Mantenidor"
-
-#: main.cpp:51
-#, kde-format
-msgid "Jaroslav Reznik"
-msgstr "Jaroslav Reznik"
-
-#: main.cpp:51
-#, kde-format
-msgid "Former maintainer"
-msgstr "Mantenidor anterior"
-
-#: policykitlistener.cpp:90
+#: policykitlistener.cpp:172
 #, kde-format
 msgid "Another client is already authenticating, please try again later."
 msgstr "Un altre client ja s'està autenticant. Torneu-ho a provar més tard."
 
-#: policykitlistener.cpp:97
+#: policykitlistener.cpp:179
 #, kde-format
 msgctxt "Error response when polkit calls us with an empty list of identities"
 msgid "No user to authenticate as. Please check your system configuration."
 msgstr ""
 "No hi ha cap usuari per a autenticar-se. Comproveu la Configuració del "
 "sistema."
-
-#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:108
-#: QuickAuthDialog.cpp:115
-#, kde-format
-msgid "Authentication Required"
-msgstr "Es requerix autenticació"
-
-#: qml/MobileQuickAuthDialog.qml:57 qml/QuickAuthDialog.qml:357
-#, kde-format
-msgid "Authentication failure, please try again."
-msgstr "No s'ha pogut fer l'autenticació, torneu-ho a provar."
-
-#: qml/MobileQuickAuthDialog.qml:141
-#, kde-format
-msgid "User: %1"
-msgstr "Usuari: %1"
-
-#: qml/MobileQuickAuthDialog.qml:146 qml/QuickAuthDialog.qml:325
-#, kde-format
-msgid "Switch…"
-msgstr "Canvia…"
-
-#: qml/MobileQuickAuthDialog.qml:167 qml/QuickAuthDialog.qml:339
-#, kde-format
-msgid "Password…"
-msgstr "Contrasenya…"
-
-#: qml/MobileQuickAuthDialog.qml:175
-#, kde-format
-msgid "Details"
-msgstr "Detalls"
-
-#: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
-#, kde-format
-msgid "Yes"
-msgstr "Sí"
-
-#: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
-#, kde-format
-msgid "No"
-msgstr "No"
-
-#: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
-#, kde-format
-msgid "Action:"
-msgstr "Acció:"
-
-#: qml/MobileQuickAuthDialog.qml:205 qml/QuickAuthDialog.qml:215
-#, kde-format
-msgid "ID:"
-msgstr "ID:"
-
-#: qml/MobileQuickAuthDialog.qml:209 qml/QuickAuthDialog.qml:226
-#, kde-format
-msgid "Vendor:"
-msgstr "Proveïdor:"
-
-#: qml/QuickAuthDialog.qml:23
-#, kde-format
-msgid "User Account Control"
-msgstr "Control de comptes d'usuari"
-
-#: qml/QuickAuthDialog.qml:271
-#, kde-format
-msgid "To continue, type an administrator password, and then click Yes."
-msgstr ""
-"Per a continuar, escriu una contrasenya d'administrador i fes clic a "
-"«D'acord»."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

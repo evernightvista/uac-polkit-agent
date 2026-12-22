@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-03-04 18:33+0100\n"
+"POT-Creation-Date: 2026-12-22 11:21+0800\n"
 "PO-Revision-Date: 2024-08-31 14:07+0200\n"
 "Last-Translator: Adrián Chaves (Gallaecio) <adrian@chaves.io>\n"
 "Language-Team: Proxecto Trasno (proxecto@trasno.gal)\n"
@@ -19,120 +19,134 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "X-Generator: Lokalize 24.05.2\n"
 
-#: IdentitiesModel.cpp:27
+#: qml/QuickAuthDialog.qml:17
+#, kde-format
+msgid "User Account Control"
+msgstr "Control de contas de usuario"
+
+#: qml/QuickAuthDialog.qml:244 qml/MobileQuickAuthDialog.qml:220
+#, kde-format
+msgid "ID:"
+msgstr "Identificador:"
+
+#: qml/QuickAuthDialog.qml:258 qml/MobileQuickAuthDialog.qml:224
+#, kde-format
+msgid "Vendor:"
+msgstr "Fabricante:"
+
+#: qml/QuickAuthDialog.qml:281 qml/MobileQuickAuthDialog.qml:216
+#, kde-format
+msgid "Action:"
+msgstr "Acción:"
+
+#: qml/QuickAuthDialog.qml:312 qml/MobileQuickAuthDialog.qml:172
+#, kde-format
+msgid ""
+"To continue, type an administrator password and then click Yes, or complete "
+"the biometric authentication to continue."
+msgstr ""
+"Para continuar, escriba un contrasinal de administrador e prema Si, ou "
+"complete a autenticación biométrica."
+
+#: qml/QuickAuthDialog.qml:313
+#, kde-format
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Para continuar, escriba un contrasinal de administrador e prema Si."
+
+#: qml/QuickAuthDialog.qml:483 qml/MobileQuickAuthDialog.qml:152
+#, kde-format
+msgid "Switch…"
+msgstr "Cambiar…"
+
+#: qml/QuickAuthDialog.qml:580 qml/MobileQuickAuthDialog.qml:182
+#, kde-format
+msgid "Password…"
+msgstr "Contrasinal…"
+
+#: qml/QuickAuthDialog.qml:616 qml/MobileQuickAuthDialog.qml:64
+#, kde-format
+msgid "Biometric authentication failed, please try again."
+msgstr "Fallo de autenticación biométrica, inténteo de novo."
+
+#: qml/QuickAuthDialog.qml:637 qml/MobileQuickAuthDialog.qml:58
+#, kde-format
+msgid "Authentication failure, please try again."
+msgstr "Fallo de autenticación, inténteo de novo."
+
+#: qml/QuickAuthDialog.qml:681 qml/MobileQuickAuthDialog.qml:200
+#, kde-format
+msgid "Yes"
+msgstr "Si"
+
+#: qml/QuickAuthDialog.qml:704 qml/MobileQuickAuthDialog.qml:206
+#, kde-format
+msgid "No"
+msgstr "Non"
+
+#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:114
+#: QuickAuthDialog.cpp:298
+#, kde-format
+msgid "Authentication Required"
+msgstr "Debe autenticarse"
+
+#: qml/MobileQuickAuthDialog.qml:147
+#, kde-format
+msgid "User: %1"
+msgstr "Usuaria: %1"
+
+#: qml/MobileQuickAuthDialog.qml:190
+#, kde-format
+msgid "Details"
+msgstr "Detalles"
+
+#: main.cpp:55
+#, kde-format
+msgid "(c) 2009 Red Hat, Inc."
+msgstr "© 2009 Red Hat, Inc."
+
+#: main.cpp:56
+#, kde-format
+msgid "Lukáš Tinkl"
+msgstr "Lukáš Tinkl"
+
+#: main.cpp:56
+#, kde-format
+msgid "Maintainer"
+msgstr "Mantemento."
+
+#: main.cpp:57
+#, kde-format
+msgid "Jaroslav Reznik"
+msgstr "Jaroslav Reznik"
+
+#: main.cpp:57
+#, kde-format
+msgid "Former maintainer"
+msgstr "Mantedor orixinal."
+
+#: IdentitiesModel.cpp:25
 #, kde-format
 msgid "Select User"
 msgstr "Escoller un usuario"
 
-#: IdentitiesModel.cpp:45
+#: IdentitiesModel.cpp:43
 #, kde-format
 msgctxt "%1 is the full user name, %2 is the user login name"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: main.cpp:49
-#, kde-format
-msgid "(c) 2009 Red Hat, Inc."
-msgstr "© 2009 Red Hat, Inc."
-
-#: main.cpp:50
-#, kde-format
-msgid "Lukáš Tinkl"
-msgstr "Lukáš Tinkl"
-
-#: main.cpp:50
-#, kde-format
-msgid "Maintainer"
-msgstr "Mantemento."
-
-#: main.cpp:51
-#, kde-format
-msgid "Jaroslav Reznik"
-msgstr "Jaroslav Reznik"
-
-#: main.cpp:51
-#, kde-format
-msgid "Former maintainer"
-msgstr "Mantedor orixinal."
-
-#: policykitlistener.cpp:90
+#: policykitlistener.cpp:172
 #, kde-format
 msgid "Another client is already authenticating, please try again later."
 msgstr "Xa está a autenticar outro cliente, inténteo máis tarde."
 
-#: policykitlistener.cpp:97
+#: policykitlistener.cpp:179
 #, kde-format
 msgctxt "Error response when polkit calls us with an empty list of identities"
 msgid "No user to authenticate as. Please check your system configuration."
 msgstr ""
 "Non hai persoa usuaria coa que autenticarse. Comprobe a configuración do "
 "sistema."
-
-#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:108
-#: QuickAuthDialog.cpp:115
-#, kde-format
-msgid "Authentication Required"
-msgstr "Debe autenticarse"
-
-#: qml/MobileQuickAuthDialog.qml:57 qml/QuickAuthDialog.qml:357
-#, kde-format
-msgid "Authentication failure, please try again."
-msgstr "Fallo de autenticación, inténteo de novo."
-
-#: qml/MobileQuickAuthDialog.qml:141
-#, kde-format
-msgid "User: %1"
-msgstr "Usuaria: %1"
-
-#: qml/MobileQuickAuthDialog.qml:146 qml/QuickAuthDialog.qml:325
-#, kde-format
-msgid "Switch…"
-msgstr "Cambiar…"
-
-#: qml/MobileQuickAuthDialog.qml:167 qml/QuickAuthDialog.qml:339
-#, kde-format
-msgid "Password…"
-msgstr "Contrasinal…"
-
-#: qml/MobileQuickAuthDialog.qml:175
-#, kde-format
-msgid "Details"
-msgstr "Detalles"
-
-#: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
-#, kde-format
-msgid "Yes"
-msgstr "Si"
-
-#: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
-#, kde-format
-msgid "No"
-msgstr "Non"
-
-#: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
-#, kde-format
-msgid "Action:"
-msgstr "Acción:"
-
-#: qml/MobileQuickAuthDialog.qml:205 qml/QuickAuthDialog.qml:215
-#, kde-format
-msgid "ID:"
-msgstr "Identificador:"
-
-#: qml/MobileQuickAuthDialog.qml:209 qml/QuickAuthDialog.qml:226
-#, kde-format
-msgid "Vendor:"
-msgstr "Fabricante:"
-
-#: qml/QuickAuthDialog.qml:23
-#, kde-format
-msgid "User Account Control"
-msgstr "Control de contas de usuario"
-
-#: qml/QuickAuthDialog.qml:271
-#, kde-format
-msgid "To continue, type an administrator password, and then click Yes."
-msgstr "Para continuar, escriba un contrasinal de administrador e prema Si."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

@@ -30,8 +30,17 @@ public:
 
     QString actionId() const;
     QString password() const;
+    bool biometricAvailable() const
+    {
+        return m_biometricAvailable;
+    }
+    void setBiometricAvailable(bool available);
+    static bool pamBiometricsConfigured();
+    static bool pamStackUsesAdditionalFactors();
     void showError(const QString &message);
     void showInfo(const QString &message);
+    void showBiometricError();
+    void resetPassword();
     void authenticationFailure();
     void show();
     void hide();
@@ -46,6 +55,7 @@ private:
     QWindow *m_theDialog = nullptr;
     QString m_actionId;
     KConfig m_config;
+    bool m_biometricAvailable = false;
 };
 
 #endif

@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-03-04 18:33+0100\n"
+"POT-Creation-Date: 2026-12-22 11:21+0800\n"
 "PO-Revision-Date: 2024-02-06 00:18+0100\n"
 "Last-Translator: Shinjo Park <kde@peremen.name>\n"
 "Language-Team: Korean <kde-kr@kde.org>\n"
@@ -17,118 +17,132 @@ msgstr ""
 "Plural-Forms: nplurals=1; plural=0;\n"
 "X-Generator: Lokalize 23.08.1\n"
 
-#: IdentitiesModel.cpp:27
+#: qml/QuickAuthDialog.qml:17
+#, kde-format
+msgid "User Account Control"
+msgstr "사용자 계정 컨트롤"
+
+#: qml/QuickAuthDialog.qml:244 qml/MobileQuickAuthDialog.qml:220
+#, kde-format
+msgid "ID:"
+msgstr "ID:"
+
+#: qml/QuickAuthDialog.qml:258 qml/MobileQuickAuthDialog.qml:224
+#, kde-format
+msgid "Vendor:"
+msgstr "제조사:"
+
+#: qml/QuickAuthDialog.qml:281 qml/MobileQuickAuthDialog.qml:216
+#, kde-format
+msgid "Action:"
+msgstr "동작:"
+
+#: qml/QuickAuthDialog.qml:312 qml/MobileQuickAuthDialog.qml:172
+#, kde-format
+msgid ""
+"To continue, type an administrator password and then click Yes, or complete "
+"the biometric authentication to continue."
+msgstr ""
+"계속하려면 관리자 암호를 입력한 다음 예를 클릭하거나 생체 인증을 완료하십시"
+"오."
+
+#: qml/QuickAuthDialog.qml:313
+#, kde-format
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "계속하려면 관리자 암호를 입력한 다음 예를 클릭하십시오."
+
+#: qml/QuickAuthDialog.qml:483 qml/MobileQuickAuthDialog.qml:152
+#, kde-format
+msgid "Switch…"
+msgstr "전환…"
+
+#: qml/QuickAuthDialog.qml:580 qml/MobileQuickAuthDialog.qml:182
+#, kde-format
+msgid "Password…"
+msgstr "암호…"
+
+#: qml/QuickAuthDialog.qml:616 qml/MobileQuickAuthDialog.qml:64
+#, kde-format
+msgid "Biometric authentication failed, please try again."
+msgstr "생체 인증에 실패했습니다. 다시 시도하십시오."
+
+#: qml/QuickAuthDialog.qml:637 qml/MobileQuickAuthDialog.qml:58
+#, kde-format
+msgid "Authentication failure, please try again."
+msgstr "인증 실패, 다시 시도하십시오."
+
+#: qml/QuickAuthDialog.qml:681 qml/MobileQuickAuthDialog.qml:200
+#, kde-format
+msgid "Yes"
+msgstr "예"
+
+#: qml/QuickAuthDialog.qml:704 qml/MobileQuickAuthDialog.qml:206
+#, kde-format
+msgid "No"
+msgstr "아니요"
+
+#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:114
+#: QuickAuthDialog.cpp:298
+#, kde-format
+msgid "Authentication Required"
+msgstr "인증 필요함"
+
+#: qml/MobileQuickAuthDialog.qml:147
+#, kde-format
+msgid "User: %1"
+msgstr "사용자: %1"
+
+#: qml/MobileQuickAuthDialog.qml:190
+#, kde-format
+msgid "Details"
+msgstr "자세히"
+
+#: main.cpp:55
+#, kde-format
+msgid "(c) 2009 Red Hat, Inc."
+msgstr "(c) 2009 Red Hat, Inc."
+
+#: main.cpp:56
+#, kde-format
+msgid "Lukáš Tinkl"
+msgstr "Lukáš Tinkl"
+
+#: main.cpp:56
+#, kde-format
+msgid "Maintainer"
+msgstr "관리자"
+
+#: main.cpp:57
+#, kde-format
+msgid "Jaroslav Reznik"
+msgstr "Jaroslav Reznik"
+
+#: main.cpp:57
+#, kde-format
+msgid "Former maintainer"
+msgstr "이전 관리자"
+
+#: IdentitiesModel.cpp:25
 #, kde-format
 msgid "Select User"
 msgstr "사용자 선택"
 
-#: IdentitiesModel.cpp:45
+#: IdentitiesModel.cpp:43
 #, kde-format
 msgctxt "%1 is the full user name, %2 is the user login name"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: main.cpp:49
-#, kde-format
-msgid "(c) 2009 Red Hat, Inc."
-msgstr "(c) 2009 Red Hat, Inc."
-
-#: main.cpp:50
-#, kde-format
-msgid "Lukáš Tinkl"
-msgstr "Lukáš Tinkl"
-
-#: main.cpp:50
-#, kde-format
-msgid "Maintainer"
-msgstr "관리자"
-
-#: main.cpp:51
-#, kde-format
-msgid "Jaroslav Reznik"
-msgstr "Jaroslav Reznik"
-
-#: main.cpp:51
-#, kde-format
-msgid "Former maintainer"
-msgstr "이전 관리자"
-
-#: policykitlistener.cpp:90
+#: policykitlistener.cpp:172
 #, kde-format
 msgid "Another client is already authenticating, please try again later."
 msgstr "다른 클라이언트가 실행 중입니다. 나중에 다시 시도하십시오."
 
-#: policykitlistener.cpp:97
+#: policykitlistener.cpp:179
 #, kde-format
 msgctxt "Error response when polkit calls us with an empty list of identities"
 msgid "No user to authenticate as. Please check your system configuration."
 msgstr "인증할 사용자를 지정하지 않았습니다. 시스템 설정을 확인하십시오."
-
-#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:108
-#: QuickAuthDialog.cpp:115
-#, kde-format
-msgid "Authentication Required"
-msgstr "인증 필요함"
-
-#: qml/MobileQuickAuthDialog.qml:57 qml/QuickAuthDialog.qml:357
-#, kde-format
-msgid "Authentication failure, please try again."
-msgstr "인증 실패, 다시 시도하십시오."
-
-#: qml/MobileQuickAuthDialog.qml:141
-#, kde-format
-msgid "User: %1"
-msgstr "사용자: %1"
-
-#: qml/MobileQuickAuthDialog.qml:146 qml/QuickAuthDialog.qml:325
-#, kde-format
-msgid "Switch…"
-msgstr "전환…"
-
-#: qml/MobileQuickAuthDialog.qml:167 qml/QuickAuthDialog.qml:339
-#, kde-format
-msgid "Password…"
-msgstr "암호…"
-
-#: qml/MobileQuickAuthDialog.qml:175
-#, kde-format
-msgid "Details"
-msgstr "자세히"
-
-#: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
-#, kde-format
-msgid "Yes"
-msgstr "예"
-
-#: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
-#, kde-format
-msgid "No"
-msgstr "아니요"
-
-#: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
-#, kde-format
-msgid "Action:"
-msgstr "동작:"
-
-#: qml/MobileQuickAuthDialog.qml:205 qml/QuickAuthDialog.qml:215
-#, kde-format
-msgid "ID:"
-msgstr "ID:"
-
-#: qml/MobileQuickAuthDialog.qml:209 qml/QuickAuthDialog.qml:226
-#, kde-format
-msgid "Vendor:"
-msgstr "제조사:"
-
-#: qml/QuickAuthDialog.qml:23
-#, kde-format
-msgid "User Account Control"
-msgstr "사용자 계정 컨트롤"
-
-#: qml/QuickAuthDialog.qml:271
-#, kde-format
-msgid "To continue, type an administrator password, and then click Yes."
-msgstr "계속하려면 관리자 암호를 입력한 다음 예를 클릭하십시오."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

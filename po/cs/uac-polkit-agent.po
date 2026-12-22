@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-03-04 18:33+0100\n"
+"POT-Creation-Date: 2026-12-22 11:21+0800\n"
 "PO-Revision-Date: 2024-02-19 17:08+0100\n"
 "Last-Translator: Vit Pelcak <vpelcak@suse.cz>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
@@ -19,120 +19,134 @@ msgstr ""
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
 "X-Generator: Lokalize 23.08.4\n"
 
-#: IdentitiesModel.cpp:27
+#: qml/QuickAuthDialog.qml:17
+#, kde-format
+msgid "User Account Control"
+msgstr "Řízení uživatelských účtů"
+
+#: qml/QuickAuthDialog.qml:244 qml/MobileQuickAuthDialog.qml:220
+#, kde-format
+msgid "ID:"
+msgstr "ID:"
+
+#: qml/QuickAuthDialog.qml:258 qml/MobileQuickAuthDialog.qml:224
+#, kde-format
+msgid "Vendor:"
+msgstr "Dodavatel:"
+
+#: qml/QuickAuthDialog.qml:281 qml/MobileQuickAuthDialog.qml:216
+#, kde-format
+msgid "Action:"
+msgstr "Činnost:"
+
+#: qml/QuickAuthDialog.qml:312 qml/MobileQuickAuthDialog.qml:172
+#, kde-format
+msgid ""
+"To continue, type an administrator password and then click Yes, or complete "
+"the biometric authentication to continue."
+msgstr ""
+"Chcete-li pokračovat, zadejte heslo správce a klikněte na Ano, nebo "
+"dokončete biometrické ověření."
+
+#: qml/QuickAuthDialog.qml:313
+#, kde-format
+msgid "To continue, type an administrator password, and then click Yes."
+msgstr "Chcete-li pokračovat, zadejte heslo správce a klikněte na Ano."
+
+#: qml/QuickAuthDialog.qml:483 qml/MobileQuickAuthDialog.qml:152
+#, kde-format
+msgid "Switch…"
+msgstr "Přepnout…"
+
+#: qml/QuickAuthDialog.qml:580 qml/MobileQuickAuthDialog.qml:182
+#, kde-format
+msgid "Password…"
+msgstr "Heslo…"
+
+#: qml/QuickAuthDialog.qml:616 qml/MobileQuickAuthDialog.qml:64
+#, kde-format
+msgid "Biometric authentication failed, please try again."
+msgstr "Biometrické ověření selhalo, zkuste to prosím znovu."
+
+#: qml/QuickAuthDialog.qml:637 qml/MobileQuickAuthDialog.qml:58
+#, kde-format
+msgid "Authentication failure, please try again."
+msgstr "Selhalo ověření, prosím zkuste znova."
+
+#: qml/QuickAuthDialog.qml:681 qml/MobileQuickAuthDialog.qml:200
+#, kde-format
+msgid "Yes"
+msgstr "Ano"
+
+#: qml/QuickAuthDialog.qml:704 qml/MobileQuickAuthDialog.qml:206
+#, kde-format
+msgid "No"
+msgstr "Ne"
+
+#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:114
+#: QuickAuthDialog.cpp:298
+#, kde-format
+msgid "Authentication Required"
+msgstr "Je vyžadováno ověření totožnosti"
+
+#: qml/MobileQuickAuthDialog.qml:147
+#, kde-format
+msgid "User: %1"
+msgstr "Uživatel: %1"
+
+#: qml/MobileQuickAuthDialog.qml:190
+#, kde-format
+msgid "Details"
+msgstr "Podrobnosti"
+
+#: main.cpp:55
+#, kde-format
+msgid "(c) 2009 Red Hat, Inc."
+msgstr "(c) 2009 Red Hat, Inc."
+
+#: main.cpp:56
+#, kde-format
+msgid "Lukáš Tinkl"
+msgstr "Lukáš Tinkl"
+
+#: main.cpp:56
+#, kde-format
+msgid "Maintainer"
+msgstr "Správce"
+
+#: main.cpp:57
+#, kde-format
+msgid "Jaroslav Reznik"
+msgstr "Jaroslav Reznik"
+
+#: main.cpp:57
+#, kde-format
+msgid "Former maintainer"
+msgstr "Předchozí správce"
+
+#: IdentitiesModel.cpp:25
 #, kde-format
 msgid "Select User"
 msgstr "Vybrat uživatele"
 
-#: IdentitiesModel.cpp:45
+#: IdentitiesModel.cpp:43
 #, kde-format
 msgctxt "%1 is the full user name, %2 is the user login name"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: main.cpp:49
-#, kde-format
-msgid "(c) 2009 Red Hat, Inc."
-msgstr "(c) 2009 Red Hat, Inc."
-
-#: main.cpp:50
-#, kde-format
-msgid "Lukáš Tinkl"
-msgstr "Lukáš Tinkl"
-
-#: main.cpp:50
-#, kde-format
-msgid "Maintainer"
-msgstr "Správce"
-
-#: main.cpp:51
-#, kde-format
-msgid "Jaroslav Reznik"
-msgstr "Jaroslav Reznik"
-
-#: main.cpp:51
-#, kde-format
-msgid "Former maintainer"
-msgstr "Předchozí správce"
-
-#: policykitlistener.cpp:90
+#: policykitlistener.cpp:172
 #, kde-format
 msgid "Another client is already authenticating, please try again later."
 msgstr "Už se ověřuje jiný klient. Prosím, zkuste to později."
 
-#: policykitlistener.cpp:97
+#: policykitlistener.cpp:179
 #, kde-format
 msgctxt "Error response when polkit calls us with an empty list of identities"
 msgid "No user to authenticate as. Please check your system configuration."
 msgstr ""
 "Žádný uživatel, kterým by bylo možné se ověřit. Zkontrolujte konfiguraci "
 "systému."
-
-#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:108
-#: QuickAuthDialog.cpp:115
-#, kde-format
-msgid "Authentication Required"
-msgstr "Je vyžadováno ověření totožnosti"
-
-#: qml/MobileQuickAuthDialog.qml:57 qml/QuickAuthDialog.qml:357
-#, kde-format
-msgid "Authentication failure, please try again."
-msgstr "Selhalo ověření, prosím zkuste znova."
-
-#: qml/MobileQuickAuthDialog.qml:141
-#, kde-format
-msgid "User: %1"
-msgstr "Uživatel: %1"
-
-#: qml/MobileQuickAuthDialog.qml:146 qml/QuickAuthDialog.qml:325
-#, kde-format
-msgid "Switch…"
-msgstr "Přepnout…"
-
-#: qml/MobileQuickAuthDialog.qml:167 qml/QuickAuthDialog.qml:339
-#, kde-format
-msgid "Password…"
-msgstr "Heslo…"
-
-#: qml/MobileQuickAuthDialog.qml:175
-#, kde-format
-msgid "Details"
-msgstr "Podrobnosti"
-
-#: qml/MobileQuickAuthDialog.qml:185 qml/QuickAuthDialog.qml:396
-#, kde-format
-msgid "Yes"
-msgstr "Ano"
-
-#: qml/MobileQuickAuthDialog.qml:191 qml/QuickAuthDialog.qml:409
-#, kde-format
-msgid "No"
-msgstr "Ne"
-
-#: qml/MobileQuickAuthDialog.qml:201 qml/QuickAuthDialog.qml:249
-#, kde-format
-msgid "Action:"
-msgstr "Činnost:"
-
-#: qml/MobileQuickAuthDialog.qml:205 qml/QuickAuthDialog.qml:215
-#, kde-format
-msgid "ID:"
-msgstr "ID:"
-
-#: qml/MobileQuickAuthDialog.qml:209 qml/QuickAuthDialog.qml:226
-#, kde-format
-msgid "Vendor:"
-msgstr "Dodavatel:"
-
-#: qml/QuickAuthDialog.qml:23
-#, kde-format
-msgid "User Account Control"
-msgstr "Řízení uživatelských účtů"
-
-#: qml/QuickAuthDialog.qml:271
-#, kde-format
-msgid "To continue, type an administrator password, and then click Yes."
-msgstr "Chcete-li pokračovat, zadejte heslo správce a klikněte na Ano."
 
 #, kde-format
 #~ msgctxt "NAME OF TRANSLATORS"

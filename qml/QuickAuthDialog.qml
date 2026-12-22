@@ -41,6 +41,7 @@ Kirigami.AbstractApplicationWindow {
     property string descriptionVendorUrl
     property string descriptionIcon
     property bool sevenLike: true
+    property bool biometricAvailable: false
 
     // ── Theme colors via SystemPalette (auto-updates on theme switch) ──
     SystemPalette { id: sysPalette; colorGroup: SystemPalette.Active }
@@ -64,7 +65,10 @@ Kirigami.AbstractApplicationWindow {
     signal reject()
     signal userSelected()
 
-    onSelectedIdentityChanged: userSelected()
+    onSelectedIdentityChanged: {
+        biometricError.visible = false;
+        userSelected();
+    }
 
     onAccept: {
         waitingForAuthentication = true;
@@ -89,8 +93,19 @@ Kirigami.AbstractApplicationWindow {
     }
 
     function authenticationFailure() {
+        biometricError.visible = false;
         authenticationError.visible = true;
         rejectPassword()
+    }
+
+    function biometricAuthenticationFailure() {
+        biometricError.visible = true;
+        // Keep the field disabled while a submitted password is still being
+        // verified; only re-enable it when no password is pending.
+        if (passwordField.text === "") {
+            passwordField.enabled = true;
+            waitingForAuthentication = false;
+        }
     }
 
     function request() {
@@ -293,7 +308,9 @@ Kirigami.AbstractApplicationWindow {
                 QQC2.Label {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
-                    text: i18n("To continue, type an administrator password, and then click Yes.")
+                    text: root.biometricAvailable
+                          ? i18n("To continue, type an administrator password and then click Yes, or complete the biometric authentication to continue.")
+                          : i18n("To continue, type an administrator password, and then click Yes.")
                     color: themeTextColor
                 }
 
@@ -311,13 +328,17 @@ Kirigami.AbstractApplicationWindow {
                         right: parent.right
                         left: parent.left
                     }
-                    // Height grows when the identity list expands so that
-                    // the inline list is fully visible instead of being
-                    // clipped inside this 76px box and overlapping the
-                    // instruction text above.
-                    height: 76 + (root.identityListVisible
-                                  ? identityList.Layout.preferredHeight
-                                  : 0)
+                    // Height grows when the identity list or the biometric
+                    // error expands so that they are fully visible instead
+                    // of being clipped inside this 76px box and overlapping
+                    // the instruction text above.
+                    height: 76
+                            + (biometricError.visible
+                               ? biometricError.implicitHeight + 9
+                               : 0)
+                            + (root.identityListVisible
+                               ? identityList.Layout.preferredHeight
+                               : 0)
 
                     Row {
                         anchors.fill: parent
@@ -582,6 +603,29 @@ Kirigami.AbstractApplicationWindow {
                                         height: 16
                                         color: themeTextColor
                                     }
+                                }
+                            }
+
+                            // ── Biometric failure notice ──
+                            // Sits directly below the password field, matching
+                            // the fingerprint failure prompt of the UAC dialog.
+                            RowLayout {
+                                id: biometricError
+                                visible: false
+                                Layout.fillWidth: true
+                                spacing: Kirigami.Units.smallSpacing
+
+                                Kirigami.Icon {
+                                    Layout.alignment: Qt.AlignTop
+                                    Layout.preferredWidth: 16
+                                    Layout.preferredHeight: 16
+                                    source: "dialog-error"
+                                }
+                                Text {
+                                    Layout.fillWidth: true
+                                    text: i18n("Biometric authentication failed, please try again.")
+                                    color: themeTextColor
+                                    wrapMode: Text.WordWrap
                                 }
                             }
                         }

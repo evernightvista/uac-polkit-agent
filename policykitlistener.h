@@ -13,6 +13,7 @@
 
 #include <PolkitQt1/Agent/Listener>
 
+class QProcess;
 class QuickAuthDialog;
 
 using namespace PolkitQt1::Agent;
@@ -51,10 +52,21 @@ public Q_SLOTS:
 private:
     QPointer<QuickAuthDialog> m_dialog;
     QPointer<Session> m_session = nullptr;
+    QPointer<Session> m_passwordSession = nullptr;
+    QProcess *m_passwordProcess = nullptr;
     bool m_inProgress;
     bool m_gainedAuthorization;
     bool m_wasCancelled;
     int m_numTries;
+    // Set when the selected identity is the current user and biometric
+    // authentication is configured: the password is then verified in parallel
+    // with the PAM/biometric session instead of being queued behind it.
+    bool m_localPasswordMode = false;
+    bool m_passwordCheckRunning = false;
+    bool m_passwordResponsePending = false;
+    bool m_sessionRequestedPassword = false;
+    int m_passwordTries = 0;
+    bool m_pamBiometrics = false;
     PolkitQt1::Identity::List m_identities;
     PolkitQt1::Agent::AsyncResult *m_result;
     QString m_cookie;
@@ -71,6 +83,13 @@ private Q_SLOTS:
 private:
     void handleParentWindow(const QString &action, const QString &handle);
     void handleWaylandActivation(const QString &action, const QString &token);
+    void verifyPassword(const QString &password);
+    void passwordVerificationFinished(bool success, const QString &password);
+    void restartSession();
+    void finishPasswordAuthentication(const QString &password);
+    void stopPasswordCheck();
+    bool updateBiometricAvailability();
+    void updatePasswordMode();
 };
 
 #endif
