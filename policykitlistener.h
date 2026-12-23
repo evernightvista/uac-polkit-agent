@@ -67,6 +67,16 @@ private:
     bool m_sessionRequestedPassword = false;
     int m_passwordTries = 0;
     bool m_pamBiometrics = false;
+    // Set when the selected local account has no password at all. Polkit then
+    // only needs a confirmation from the user, like the GNOME polkit agent's
+    // confirm dialog, instead of a password.
+    bool m_passwordlessAccount = false;
+    // Only the current user's account can be inspected for an empty password.
+    // For any other identity the PAM session is therefore started after the
+    // user clicks Yes, so pam_unix's blank-password shortcut cannot grant the
+    // request the moment the identity is selected.
+    bool m_pendingResponseValid = false;
+    QString m_pendingResponse;
     PolkitQt1::Identity::List m_identities;
     PolkitQt1::Agent::AsyncResult *m_result;
     QString m_cookie;
@@ -89,6 +99,7 @@ private:
     void finishPasswordAuthentication(const QString &password);
     void stopPasswordCheck();
     bool updateBiometricAvailability();
+    bool updatePasswordlessState();
     void updatePasswordMode();
 };
 

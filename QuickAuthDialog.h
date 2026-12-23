@@ -34,7 +34,12 @@ public:
     {
         return m_biometricAvailable;
     }
+    bool passwordlessAccount() const
+    {
+        return m_passwordlessAccount;
+    }
     void setBiometricAvailable(bool available);
+    void setPasswordlessAccount(bool passwordless);
     static bool pamBiometricsConfigured();
     static bool pamStackUsesAdditionalFactors();
     void showError(const QString &message);
@@ -56,6 +61,7 @@ private:
     QString m_actionId;
     KConfig m_config;
     bool m_biometricAvailable = false;
+    bool m_passwordlessAccount = false;
 };
 
 #endif

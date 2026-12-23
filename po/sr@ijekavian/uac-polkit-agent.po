@@ -5,7 +5,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: polkit-kde-authentication-agent-1\n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-12-22 11:21+0800\n"
+"POT-Creation-Date: 2026-12-23 15:40+0800\n"
 "PO-Revision-Date: 2015-01-17 13:25+0100\n"
 "Last-Translator: Chusslove Illich <caslav.ilic@gmx.net>\n"
 "Language-Team: Serbian <kde-i18n-sr@kde.org>\n"
@@ -24,22 +24,27 @@ msgstr ""
 msgid "User Account Control"
 msgstr "Контрола корисничких налога"
 
-#: qml/QuickAuthDialog.qml:244 qml/MobileQuickAuthDialog.qml:220
+#: qml/QuickAuthDialog.qml:261 qml/MobileQuickAuthDialog.qml:233
 #, kde-format
 msgid "ID:"
 msgstr "ИД:"
 
-#: qml/QuickAuthDialog.qml:258 qml/MobileQuickAuthDialog.qml:224
+#: qml/QuickAuthDialog.qml:275 qml/MobileQuickAuthDialog.qml:237
 #, kde-format
 msgid "Vendor:"
 msgstr "Издавач:"
 
-#: qml/QuickAuthDialog.qml:281 qml/MobileQuickAuthDialog.qml:216
+#: qml/QuickAuthDialog.qml:305 qml/MobileQuickAuthDialog.qml:229
 #, kde-format
 msgid "Action:"
 msgstr "Радња:"
 
-#: qml/QuickAuthDialog.qml:312 qml/MobileQuickAuthDialog.qml:172
+#: qml/QuickAuthDialog.qml:336 qml/MobileQuickAuthDialog.qml:184
+#, kde-format
+msgid "If you have confirmed this change to your device, click Yes."
+msgstr "Ако сте потврдили ову промјену на свом уређају, кликните на „Да“."
+
+#: qml/QuickAuthDialog.qml:338 qml/MobileQuickAuthDialog.qml:175
 #, kde-format
 msgid ""
 "To continue, type an administrator password and then click Yes, or complete "
@@ -48,55 +53,55 @@ msgstr ""
 "Да бисте наставили, откуцајте администраторску лозинку, а затим кликните на "
 "Да или довршите биометријску провјеру."
 
-#: qml/QuickAuthDialog.qml:313
+#: qml/QuickAuthDialog.qml:339
 #, kde-format
 msgid "To continue, type an administrator password, and then click Yes."
 msgstr ""
 "Да бисте наставили, откуцајте администраторску лозинку, а затим кликните на "
 "У реду."
 
-#: qml/QuickAuthDialog.qml:483 qml/MobileQuickAuthDialog.qml:152
+#: qml/QuickAuthDialog.qml:517 qml/MobileQuickAuthDialog.qml:155
 #, kde-format
 msgid "Switch…"
 msgstr "Промени…"
 
-#: qml/QuickAuthDialog.qml:580 qml/MobileQuickAuthDialog.qml:182
+#: qml/QuickAuthDialog.qml:617 qml/MobileQuickAuthDialog.qml:195
 #, kde-format
 msgid "Password…"
 msgstr "Лозинка…"
 
-#: qml/QuickAuthDialog.qml:616 qml/MobileQuickAuthDialog.qml:64
+#: qml/QuickAuthDialog.qml:663 qml/MobileQuickAuthDialog.qml:67
 #, kde-format
 msgid "Biometric authentication failed, please try again."
 msgstr "Биометријска провјера није успјела, покушајте поново."
 
-#: qml/QuickAuthDialog.qml:637 qml/MobileQuickAuthDialog.qml:58
+#: qml/QuickAuthDialog.qml:685 qml/MobileQuickAuthDialog.qml:61
 #, kde-format
 msgid "Authentication failure, please try again."
 msgstr "Аутентификација није успјела, покушајте поново."
 
-#: qml/QuickAuthDialog.qml:681 qml/MobileQuickAuthDialog.qml:200
+#: qml/QuickAuthDialog.qml:731 qml/MobileQuickAuthDialog.qml:213
 #, kde-format
 msgid "Yes"
 msgstr "Да"
 
-#: qml/QuickAuthDialog.qml:704 qml/MobileQuickAuthDialog.qml:206
+#: qml/QuickAuthDialog.qml:739 qml/MobileQuickAuthDialog.qml:219
 #, kde-format
 msgid "No"
 msgstr "Не"
 
-#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:114
-#: QuickAuthDialog.cpp:298
+#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:117
+#: QuickAuthDialog.cpp:316
 #, kde-format
 msgid "Authentication Required"
 msgstr "Неопходна аутентификација"
 
-#: qml/MobileQuickAuthDialog.qml:147
+#: qml/MobileQuickAuthDialog.qml:150
 #, kde-format
 msgid "User: %1"
 msgstr "Корисник: %1"
 
-#: qml/MobileQuickAuthDialog.qml:190
+#: qml/MobileQuickAuthDialog.qml:203
 #, kde-format
 msgid "Details"
 msgstr "Детаљи"
@@ -137,12 +142,12 @@ msgctxt "%1 is the full user name, %2 is the user login name"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: policykitlistener.cpp:172
+#: policykitlistener.cpp:184
 #, kde-format
 msgid "Another client is already authenticating, please try again later."
 msgstr "Тренутно се аутентификује други клијент, покушајте поново касније."
 
-#: policykitlistener.cpp:179
+#: policykitlistener.cpp:191
 #, kde-format
 msgctxt "Error response when polkit calls us with an empty list of identities"
 msgid "No user to authenticate as. Please check your system configuration."

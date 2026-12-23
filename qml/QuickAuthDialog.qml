@@ -42,6 +42,13 @@ Kirigami.AbstractApplicationWindow {
     property string descriptionIcon
     property bool sevenLike: true
     property bool biometricAvailable: false
+    // Latest message from the PAM conversation (e.g. "Place your right index
+    // finger on the fingerprint reader"). Passwordless confirmation blocks in
+    // PAM until the scan finishes, so it must be visible to the user.
+    property string pamMessage: ""
+    // The selected account has no password at all: the action is confirmed
+    // with the Yes button instead of typing a password (GNOME polkit style).
+    property bool passwordlessAccount: false
 
     // ── Theme colors via SystemPalette (auto-updates on theme switch) ──
     SystemPalette { id: sysPalette; colorGroup: SystemPalette.Active }
@@ -88,7 +95,7 @@ Kirigami.AbstractApplicationWindow {
     function rejectPassword() {
         passwordField.clear()
         passwordField.enabled = true
-        passwordField.focus = true
+        focusInitialControl()
         waitingForAuthentication = false;
     }
 
@@ -114,6 +121,16 @@ Kirigami.AbstractApplicationWindow {
         }
     }
 
+    // A passwordless account confirms the action with the Yes button, so that
+    // button gets the initial focus instead of the hidden password field.
+    function focusInitialControl() {
+        if (root.passwordlessAccount) {
+            okButton.forceActiveFocus();
+        } else {
+            passwordField.forceActiveFocus();
+        }
+    }
+
     readonly property real intendedWindowWidth: (Kirigami.Units.largeSpacing * 57) - 5
     // Window height is dynamic: the minimum is the collapsed size; the
     // maximum is unset so the window can grow when the identity list
@@ -131,15 +148,15 @@ Kirigami.AbstractApplicationWindow {
 
     onActiveChanged: {
         if (active) {
-            // immediately focus on password field when window is focused
-            passwordField.forceActiveFocus();
+            // immediately focus on the control that asks for input
+            focusInitialControl();
         }
     }
 
     onVisibleChanged: {
         if (visible) {
-            // immediately focus on password field on load
-            passwordField.forceActiveFocus();
+            // immediately focus on the control that asks for input on load
+            focusInitialControl();
         } else {
             // reject on close
             root.reject();
@@ -270,6 +287,13 @@ Kirigami.AbstractApplicationWindow {
                                 text: " "
                                 url: descriptionVendorUrl
                                 font.underline: false
+                                // The external-link icon is painted with the
+                                // link color by UrlButton, which comes from the
+                                // color scheme and ignores the system accent
+                                // color. Drive it from the accent color so it
+                                // follows System Settings > Accent color.
+                                normalColor: accentColor
+                                pressedColor: Qt.darker(accentColor)
                             }
                         }
                     }
@@ -308,9 +332,19 @@ Kirigami.AbstractApplicationWindow {
                 QQC2.Label {
                     Layout.fillWidth: true
                     wrapMode: Text.WordWrap
-                    text: root.biometricAvailable
-                          ? i18n("To continue, type an administrator password and then click Yes, or complete the biometric authentication to continue.")
-                          : i18n("To continue, type an administrator password, and then click Yes.")
+                    text: root.passwordlessAccount
+                          ? i18n("If you have confirmed this change to your device, click Yes.")
+                          : (root.biometricAvailable
+                             ? i18n("To continue, type an administrator password and then click Yes, or complete the biometric authentication to continue.")
+                             : i18n("To continue, type an administrator password, and then click Yes."))
+                    color: themeTextColor
+                }
+
+                QQC2.Label {
+                    Layout.fillWidth: true
+                    wrapMode: Text.WordWrap
+                    text: root.pamMessage
+                    visible: text.length > 0
                     color: themeTextColor
                 }
 
@@ -547,7 +581,10 @@ Kirigami.AbstractApplicationWindow {
                             }
 
                             // ── Password field ──
+                            // Hidden for passwordless accounts: there is
+                            // nothing to type, only the action to confirm.
                             Item {
+                                visible: !root.passwordlessAccount
                                 Layout.alignment: Qt.AlignLeft
                                 Layout.preferredWidth: 220
                                 Layout.preferredHeight: 25
@@ -661,63 +698,47 @@ Kirigami.AbstractApplicationWindow {
             left: parent.left
             margins: -1
         }
-        height: 43
+        height: Math.max(43, buttonRow.implicitHeight + Kirigami.Units.smallSpacing * 2)
         border.width: 1
         border.color: themeButtonBorder
         color: themeButtonBg
 
         RowLayout {
+            id: buttonRow
             anchors.fill: parent
-            anchors.margins: 1
-            anchors.rightMargin: 12
-            spacing: 8
+            anchors.margins: Kirigami.Units.smallSpacing
+            anchors.rightMargin: Kirigami.Units.largeSpacing
+            spacing: Kirigami.Units.smallSpacing
 
             Item { Layout.fillWidth: true }
 
+            // Passwordless confirmation: acknowledge the click immediately.
+            // PAM may spend several seconds in pam_fprintd/howdy before it
+            // answers, which otherwise looks like the button did nothing.
+            QQC2.BusyIndicator {
+                Layout.alignment: Qt.AlignVCenter
+                running: root.passwordlessAccount && root.waitingForAuthentication
+                visible: running
+                implicitWidth: 24
+                implicitHeight: 24
+            }
+
             // ── OK Button ──
+            // Left unstyled so the active Plasma application style (Breeze)
+            // draws it, exactly like the buttons of polkit-kde-agent-1.
             QQC2.Button {
                 id: okButton
-                implicitWidth: 73
-                implicitHeight: 21
-                bottomPadding: 2
-                topPadding: 0
+                text: i18n("Yes")
+                icon.name: "dialog-ok"
                 onClicked: root.accept()
-                background: Rectangle {
-                    color: okButton.down ? accentColor : (okButton.hovered ? accentColor : themeButtonBg)
-                    border.color: okButton.down ? accentColor : (okButton.hovered ? accentColor : themeButtonBorder)
-                    border.width: 1
-                    radius: 10
-                }
-                contentItem: Text {
-                    text: i18n("Yes")
-                    font: okButton.font
-                    color: okButton.down ? accentTextColor : (okButton.hovered ? accentTextColor : themeTextColor)
-                    verticalAlignment: Text.AlignVCenter
-                    horizontalAlignment: Text.AlignHCenter
-                }
             }
 
             // ── Cancel Button ──
             QQC2.Button {
                 id: cancelButton
-                implicitWidth: 73
-                implicitHeight: 21
-                bottomPadding: 2
-                topPadding: 0
+                text: i18n("No")
+                icon.name: "dialog-cancel"
                 onClicked: root.reject()
-                background: Rectangle {
-                    color: cancelButton.down ? accentColor : (cancelButton.hovered ? accentColor : themeButtonBg)
-                    border.color: cancelButton.down ? accentColor : (cancelButton.hovered ? accentColor : themeButtonBorder)
-                    border.width: 1
-                    radius: 10
-                }
-                contentItem: Text {
-                    text: i18n("No")
-                    font: cancelButton.font
-                    color: cancelButton.down ? accentTextColor : (cancelButton.hovered ? accentTextColor : themeTextColor)
-                    verticalAlignment: Text.AlignVCenter
-                    horizontalAlignment: Text.AlignHCenter
-                }
             }
         }
     }

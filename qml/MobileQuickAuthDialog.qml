@@ -32,6 +32,9 @@ MobileDialogWindow {
     property string descriptionVendorName
     property string descriptionVendorUrl
     property bool biometricAvailable: false
+    // The selected account has no password at all: the action is confirmed
+    // with the Yes button instead of typing a password.
+    property bool passwordlessAccount: false
 
     signal accept()
     signal reject()
@@ -168,14 +171,24 @@ MobileDialogWindow {
         QQC2.Label {
             Layout.fillWidth: true
             Layout.bottomMargin: Kirigami.Units.smallSpacing
-            visible: root.biometricAvailable
+            visible: root.biometricAvailable && !root.passwordlessAccount
             text: i18n("To continue, type an administrator password and then click Yes, or complete the biometric authentication to continue.")
+            wrapMode: Text.Wrap
+            horizontalAlignment: Text.AlignHCenter
+        }
+
+        QQC2.Label {
+            Layout.fillWidth: true
+            Layout.bottomMargin: Kirigami.Units.smallSpacing
+            visible: root.passwordlessAccount
+            text: i18n("If you have confirmed this change to your device, click Yes.")
             wrapMode: Text.Wrap
             horizontalAlignment: Text.AlignHCenter
         }
 
         Kirigami.PasswordField {
             id: passwordField
+            visible: !root.passwordlessAccount
             Layout.bottomMargin: Kirigami.Units.largeSpacing
             Layout.fillWidth: true
             onAccepted: root.accept()

@@ -86,6 +86,34 @@ bool localPasswordDatabaseHasUser(const QString &login)
     return process.exitStatus() == QProcess::NormalExit && process.exitCode() == 0;
 }
 
+// shadow-utils' passwd is setuid root and reports the password status of the
+// current user as "NP" when no password is set at all. Unlike checking an empty
+// password against the hash, this also works for administrators whose account
+// is passwordless, which is the only case where polkit accepts a confirmation.
+bool localAccountHasEmptyPassword(const QString &login)
+{
+    if (login.isEmpty()) {
+        return false;
+    }
+
+    QProcess process;
+    process.start(QStringLiteral("/usr/bin/passwd"), {QStringLiteral("-S"), login});
+    if (!process.waitForFinished(2000)) {
+        process.kill();
+        process.waitForFinished();
+        return false;
+    }
+
+    if (process.exitStatus() != QProcess::NormalExit || process.exitCode() != 0) {
+        return false;
+    }
+
+    const QStringList fields = QString::fromLocal8Bit(process.readAllStandardOutput()).trimmed().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+    const bool passwordless = fields.size() >= 2 && fields.at(1) == QLatin1String("NP");
+    qDebug() << "Local account has no password:" << passwordless;
+    return passwordless;
+}
+
 } // namespace
 
 PolicyKitListener::PolicyKitListener(QObject *parent)
@@ -172,8 +200,16 @@ void PolicyKitListener::initiateAuthentication(const QString &actionId,
     m_session.clear();
 
     m_inProgress = true;
+    // Reset the per-authentication state here as well: a passwordless dialog
+    // never calls tryAgain(), which used to be the only place that cleared
+    // these flags. A stale m_wasCancelled from the previous dialog made the
+    // Yes button silently do nothing.
+    m_gainedAuthorization = false;
+    m_wasCancelled = false;
     m_passwordTries = 0;
     m_sessionRequestedPassword = false;
+    m_pendingResponseValid = false;
+    m_pendingResponse.clear();
     stopPasswordCheck();
 
     const QString parentHandle = m_windowHandles.value(actionId);
@@ -197,6 +233,7 @@ void PolicyKitListener::initiateAuthentication(const QString &actionId,
 
     m_numTries = 0;
     updateBiometricAvailability();
+    updatePasswordlessState();
 
     m_dialog->show();
 
@@ -209,7 +246,14 @@ void PolicyKitListener::initiateAuthentication(const QString &actionId,
     }
 
     updatePasswordMode();
-    tryAgain();
+    // A passwordless account only confirms the action, so the PAM session must
+    // not be started before the user clicks Yes: pam_unix would accept the
+    // empty password and grant the authorization without any confirmation.
+    // The same holds for identities that are not the current user, whose
+    // password state cannot be inspected locally.
+    if (!m_passwordlessAccount && isCurrentUserIdentity(m_selectedUser)) {
+        tryAgain();
+    }
 }
 
 bool PolicyKitListener::updateBiometricAvailability()
@@ -219,6 +263,17 @@ bool PolicyKitListener::updateBiometricAvailability()
         m_dialog->setBiometricAvailable(m_pamBiometrics);
     }
     return m_pamBiometrics;
+}
+
+bool PolicyKitListener::updatePasswordlessState()
+{
+    const QString login = KUser().loginName();
+    m_passwordlessAccount = !login.isEmpty() && isCurrentUserIdentity(m_selectedUser) && localPasswordDatabaseHasUser(login)
+        && !QuickAuthDialog::pamStackUsesAdditionalFactors() && localAccountHasEmptyPassword(login);
+    if (!m_dialog.isNull()) {
+        m_dialog->setPasswordlessAccount(m_passwordlessAccount);
+    }
+    return m_passwordlessAccount;
 }
 
 void PolicyKitListener::updatePasswordMode()
@@ -330,6 +385,17 @@ void PolicyKitListener::request(const QString &request, bool echo)
 {
     qDebug() << "Request: " << request << " echo: " << echo;
 
+    if (m_pendingResponseValid) {
+        // The action was confirmed before the session existed; answer the
+        // first PAM question (the password prompt) with the stored response.
+        m_pendingResponseValid = false;
+        if (!m_session.isNull()) {
+            m_session->setResponse(m_pendingResponse);
+        }
+        m_pendingResponse.clear();
+        return;
+    }
+
     m_sessionRequestedPassword = true;
 
     // In parallel mode the dialog owns the password field; PAM reaching its
@@ -410,18 +476,42 @@ void PolicyKitListener::dialogAccepted()
 
     const QString password = m_dialog.data()->password();
 
-    if (m_localPasswordMode) {
-        // Pre-check the password locally, then authorize through a dedicated
-        // polkit PAM session running alongside the biometric session.
-        if (!m_passwordCheckRunning && !password.isEmpty()) {
-            verifyPassword(password);
+    if (m_passwordlessAccount) {
+        // Nothing to type: the empty password is answered to PAM only after the
+        // user confirmed the action with the Yes button.
+        if (!m_passwordCheckRunning) {
+            finishPasswordAuthentication(QString());
         }
         return;
     }
 
-    if (!m_session.isNull()) {
-        m_session.data()->setResponse(password);
+    if (m_localPasswordMode) {
+        // Pre-check the password locally, then authorize through a dedicated
+        // polkit PAM session running alongside the biometric session.
+        if (m_passwordCheckRunning) {
+            return;
+        }
+        // unix_chkpwd is invoked with "nonull", so an empty password can never
+        // succeed. Report it as a failed attempt instead of silently ignoring
+        // the request, which would leave the dialog looking unresponsive.
+        if (password.isEmpty()) {
+            passwordVerificationFinished(false, QString());
+            return;
+        }
+        verifyPassword(password);
+        return;
     }
+
+    if (m_session.isNull()) {
+        // The PAM session was deferred until the user confirmed the action.
+        // Start it now and hand the password to PAM as soon as it asks.
+        m_pendingResponse = password;
+        m_pendingResponseValid = true;
+        tryAgain();
+        return;
+    }
+
+    m_session.data()->setResponse(password);
 }
 
 void PolicyKitListener::dialogCanceled()
@@ -444,8 +534,12 @@ void PolicyKitListener::userSelected()
     m_selectedUser = m_dialog.data()->adminUserSelected();
     stopPasswordCheck();
     updateBiometricAvailability();
+    updatePasswordlessState();
     updatePasswordMode();
     m_numTries = 0;
+    // Switching to a passwordless identity skips tryAgain(), so clear the
+    // cancelled flag here as well.
+    m_wasCancelled = false;
     m_dialog.data()->resetPassword();
     // If some user is selected we must destroy existing session
     if (!m_session.isNull()) {
@@ -454,7 +548,15 @@ void PolicyKitListener::userSelected()
         m_session->deleteLater();
         m_session = nullptr;
     }
-    tryAgain();
+    m_pendingResponseValid = false;
+    m_pendingResponse.clear();
+    // Only the current user's account can be inspected locally, so for every
+    // other identity the PAM session waits for the Yes button. Otherwise
+    // selecting a passwordless account would be authorized immediately,
+    // because pam_unix accepts a blank password without prompting.
+    if (!m_passwordlessAccount && isCurrentUserIdentity(m_selectedUser)) {
+        tryAgain();
+    }
 }
 
 void PolicyKitListener::verifyPassword(const QString &password)
@@ -557,6 +659,8 @@ void PolicyKitListener::passwordVerificationFinished(bool success, const QString
 void PolicyKitListener::finishPasswordAuthentication(const QString &password)
 {
     if (!m_inProgress || m_wasCancelled || !m_passwordSession.isNull()) {
+        qDebug() << "Password authentication not started: inProgress" << m_inProgress << "cancelled" << m_wasCancelled
+                 << "session pending" << !m_passwordSession.isNull();
         return;
     }
 

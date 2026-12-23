@@ -1,11 +1,12 @@
 Name:           uac-polkit-agent
 Version:        45.0.0
-Release:        5%{?dist}
+Release:        6%{?dist}
 Summary:        UAC-style Polkit authentication agent for AeroShell
 
 License:        GPL-2.0-or-later
 URL:            https://github.com/evernightvista/uac-polkit-agent
-Source0:        https://github.com/evernightvista/uac-polkit-agent/archive/refs/heads/Plasma/6.7.zip
+# Upstream Plasma/6.7 tree with the biometric and parallel password changes applied
+Source0:        uac-polkit-agent-6.7.tar.gz
 
 BuildRequires:  cmake >= 3.16
 BuildRequires:  ninja-build
@@ -30,6 +31,7 @@ BuildRequires:  polkit-qt6-1-devel >= 0.103.0
 BuildRequires:  systemd-rpm-macros
 
 Requires:       polkit
+Requires:       pam
 Requires:       plasma-workspace
 Requires(post): systemd
 Requires(postun): systemd
@@ -44,7 +46,7 @@ This is intended to be used with AeroShell-based sessions, while the regular
 Plasma agent is used in the Plasma session.
 
 %prep
-%autosetup -p1 -n %{name}-Plasma-6.7
+%autosetup -n %{name}-Plasma-6.7
 
 %build
 %cmake -G Ninja \
@@ -88,8 +90,19 @@ if [ $1 -eq 0 ]; then
 fi
 
 %changelog
+* Tue Dec 22 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-6
+- Add no password user authentication support
+- Ship the biometric and parallel password changes directly in the source
+  tarball instead of applying them as a patch
+- Verify the current user's password locally so password and biometric
+  authentication work in parallel instead of waiting for the fprintd/howdy
+  PAM module to time out
+- Keep biometric authentication active across password retries
+
 * Tue Dec 22 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-5
-- Add Fprintd and howdy prompt support
+- Detect fprintd/howdy biometric authentication and extend the password prompt
+- Show a localized biometric failure notice when fingerprint authentication fails
+- Update and complete all translations
 
 * Wed Sep 30 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-4
 - Update UAC Button UI and notifyrc file

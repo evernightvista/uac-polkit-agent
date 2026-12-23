@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-12-22 11:21+0800\n"
+"POT-Creation-Date: 2026-12-23 15:40+0800\n"
 "PO-Revision-Date: 2019-05-07 13:23+0100\n"
 "Last-Translator: Martin Schlander <mschlander@opensuse.org>\n"
 "Language-Team: Danish <dansk@dansk-gruppen.dk>\n"
@@ -22,22 +22,28 @@ msgstr ""
 msgid "User Account Control"
 msgstr "Brugerkontokontrol"
 
-#: qml/QuickAuthDialog.qml:244 qml/MobileQuickAuthDialog.qml:220
+#: qml/QuickAuthDialog.qml:261 qml/MobileQuickAuthDialog.qml:233
 #, kde-format
 msgid "ID:"
 msgstr "Id:"
 
-#: qml/QuickAuthDialog.qml:258 qml/MobileQuickAuthDialog.qml:224
+#: qml/QuickAuthDialog.qml:275 qml/MobileQuickAuthDialog.qml:237
 #, kde-format
 msgid "Vendor:"
 msgstr "Leverandør:"
 
-#: qml/QuickAuthDialog.qml:281 qml/MobileQuickAuthDialog.qml:216
+#: qml/QuickAuthDialog.qml:305 qml/MobileQuickAuthDialog.qml:229
 #, kde-format
 msgid "Action:"
 msgstr "Handling:"
 
-#: qml/QuickAuthDialog.qml:312 qml/MobileQuickAuthDialog.qml:172
+#: qml/QuickAuthDialog.qml:336 qml/MobileQuickAuthDialog.qml:184
+#, kde-format
+msgid "If you have confirmed this change to your device, click Yes."
+msgstr ""
+"Hvis du har bekræftet denne ændring på din enhed, skal du klikke på »Ja«."
+
+#: qml/QuickAuthDialog.qml:338 qml/MobileQuickAuthDialog.qml:175
 #, kde-format
 msgid ""
 "To continue, type an administrator password and then click Yes, or complete "
@@ -46,54 +52,54 @@ msgstr ""
 "Skriv en administratoradgangskode for at fortsætte, og klik derefter på Ja, "
 "eller gennemfør biometrisk godkendelse."
 
-#: qml/QuickAuthDialog.qml:313
+#: qml/QuickAuthDialog.qml:339
 #, kde-format
 msgid "To continue, type an administrator password, and then click Yes."
 msgstr ""
 "Skriv en administratoradgangskode for at fortsætte, og klik derefter på Ja."
 
-#: qml/QuickAuthDialog.qml:483 qml/MobileQuickAuthDialog.qml:152
+#: qml/QuickAuthDialog.qml:517 qml/MobileQuickAuthDialog.qml:155
 #, kde-format
 msgid "Switch…"
 msgstr "Skift…"
 
-#: qml/QuickAuthDialog.qml:580 qml/MobileQuickAuthDialog.qml:182
+#: qml/QuickAuthDialog.qml:617 qml/MobileQuickAuthDialog.qml:195
 #, kde-format
 msgid "Password…"
 msgstr "Adgangskode…"
 
-#: qml/QuickAuthDialog.qml:616 qml/MobileQuickAuthDialog.qml:64
+#: qml/QuickAuthDialog.qml:663 qml/MobileQuickAuthDialog.qml:67
 #, kde-format
 msgid "Biometric authentication failed, please try again."
 msgstr "Biometrisk godkendelse mislykkedes, prøv igen."
 
-#: qml/QuickAuthDialog.qml:637 qml/MobileQuickAuthDialog.qml:58
+#: qml/QuickAuthDialog.qml:685 qml/MobileQuickAuthDialog.qml:61
 #, kde-format
 msgid "Authentication failure, please try again."
 msgstr "Autentificering mislykkedes, prøv igen."
 
-#: qml/QuickAuthDialog.qml:681 qml/MobileQuickAuthDialog.qml:200
+#: qml/QuickAuthDialog.qml:731 qml/MobileQuickAuthDialog.qml:213
 #, kde-format
 msgid "Yes"
 msgstr "Ja"
 
-#: qml/QuickAuthDialog.qml:704 qml/MobileQuickAuthDialog.qml:206
+#: qml/QuickAuthDialog.qml:739 qml/MobileQuickAuthDialog.qml:219
 #, kde-format
 msgid "No"
 msgstr "Nej"
 
-#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:114
-#: QuickAuthDialog.cpp:298
+#: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:117
+#: QuickAuthDialog.cpp:316
 #, kde-format
 msgid "Authentication Required"
 msgstr "Autentificering kræves"
 
-#: qml/MobileQuickAuthDialog.qml:147
+#: qml/MobileQuickAuthDialog.qml:150
 #, kde-format
 msgid "User: %1"
 msgstr "Bruger: %1"
 
-#: qml/MobileQuickAuthDialog.qml:190
+#: qml/MobileQuickAuthDialog.qml:203
 #, kde-format
 msgid "Details"
 msgstr "Detaljer"
@@ -134,12 +140,12 @@ msgctxt "%1 is the full user name, %2 is the user login name"
 msgid "%1 (%2)"
 msgstr "%1 (%2)"
 
-#: policykitlistener.cpp:172
+#: policykitlistener.cpp:184
 #, kde-format
 msgid "Another client is already authenticating, please try again later."
 msgstr "En anden klient godkender allerede, prøv igen senere."
 
-#: policykitlistener.cpp:179
+#: policykitlistener.cpp:191
 #, kde-format
 msgctxt "Error response when polkit calls us with an empty list of identities"
 msgid "No user to authenticate as. Please check your system configuration."
