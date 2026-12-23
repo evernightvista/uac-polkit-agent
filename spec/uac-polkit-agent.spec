@@ -6,7 +6,7 @@ Summary:        UAC-style Polkit authentication agent for AeroShell
 License:        GPL-2.0-or-later
 URL:            https://github.com/evernightvista/uac-polkit-agent
 # Upstream Plasma/6.7 tree with the biometric and parallel password changes applied
-Source0:        uac-polkit-agent-6.7.tar.gz
+Source0:        https://github.com/evernightvista/uac-polkit-agent/archive/refs/heads/Plasma/6.7.zip
 
 BuildRequires:  cmake >= 3.16
 BuildRequires:  ninja-build
