@@ -42,10 +42,6 @@ Kirigami.AbstractApplicationWindow {
     property string descriptionIcon
     property bool sevenLike: true
     property bool biometricAvailable: false
-    // Latest message from the PAM conversation (e.g. "Place your right index
-    // finger on the fingerprint reader"). Passwordless confirmation blocks in
-    // PAM until the scan finishes, so it must be visible to the user.
-    property string pamMessage: ""
     // The selected account has no password at all: the action is confirmed
     // with the Yes button instead of typing a password (GNOME polkit style).
     property bool passwordlessAccount: false
@@ -337,14 +333,6 @@ Kirigami.AbstractApplicationWindow {
                           : (root.biometricAvailable
                              ? i18n("To continue, type an administrator password and then click Yes, or complete the biometric authentication to continue.")
                              : i18n("To continue, type an administrator password, and then click Yes."))
-                    color: themeTextColor
-                }
-
-                QQC2.Label {
-                    Layout.fillWidth: true
-                    wrapMode: Text.WordWrap
-                    text: root.pamMessage
-                    visible: text.length > 0
                     color: themeTextColor
                 }
 

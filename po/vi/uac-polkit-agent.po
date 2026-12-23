@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-12-23 15:40+0800\n"
+"POT-Creation-Date: 2026-12-23 15:56+0800\n"
 "PO-Revision-Date: 2022-05-04 22:38+0200\n"
 "Last-Translator: Phu Hung Nguyen <phu.nguyen@kdemail.net>\n"
 "Language-Team: Vietnamese <kde-l10n-vi@kde.org>\n"
@@ -23,28 +23,28 @@ msgstr ""
 msgid "User Account Control"
 msgstr "Kiểm soát tài khoản người dùng"
 
-#: qml/QuickAuthDialog.qml:261 qml/MobileQuickAuthDialog.qml:233
+#: qml/QuickAuthDialog.qml:257 qml/MobileQuickAuthDialog.qml:233
 #, kde-format
 msgid "ID:"
 msgstr "Mã:"
 
-#: qml/QuickAuthDialog.qml:275 qml/MobileQuickAuthDialog.qml:237
+#: qml/QuickAuthDialog.qml:271 qml/MobileQuickAuthDialog.qml:237
 #, kde-format
 msgid "Vendor:"
 msgstr "Nhà cung cấp:"
 
-#: qml/QuickAuthDialog.qml:305 qml/MobileQuickAuthDialog.qml:229
+#: qml/QuickAuthDialog.qml:301 qml/MobileQuickAuthDialog.qml:229
 #, kde-format
 msgid "Action:"
 msgstr "Hành động:"
 
-#: qml/QuickAuthDialog.qml:336 qml/MobileQuickAuthDialog.qml:184
+#: qml/QuickAuthDialog.qml:332 qml/MobileQuickAuthDialog.qml:184
 #, kde-format
 msgid "If you have confirmed this change to your device, click Yes."
 msgstr ""
 "Nếu bạn đã xác nhận thay đổi này trên thiết bị của mình, hãy nhấp vào “Có”."
 
-#: qml/QuickAuthDialog.qml:338 qml/MobileQuickAuthDialog.qml:175
+#: qml/QuickAuthDialog.qml:334 qml/MobileQuickAuthDialog.qml:175
 #, kde-format
 msgid ""
 "To continue, type an administrator password and then click Yes, or complete "
@@ -53,43 +53,43 @@ msgstr ""
 "Để tiếp tục, hãy nhập mật khẩu quản trị viên rồi bấm Có, hoặc hoàn tất xác "
 "thực sinh trắc học."
 
-#: qml/QuickAuthDialog.qml:339
+#: qml/QuickAuthDialog.qml:335
 #, kde-format
 msgid "To continue, type an administrator password, and then click Yes."
 msgstr "Để tiếp tục, hãy nhập mật khẩu quản trị viên, rồi bấm Có."
 
-#: qml/QuickAuthDialog.qml:517 qml/MobileQuickAuthDialog.qml:155
+#: qml/QuickAuthDialog.qml:505 qml/MobileQuickAuthDialog.qml:155
 #, kde-format
 msgid "Switch…"
 msgstr "Chuyển…"
 
-#: qml/QuickAuthDialog.qml:617 qml/MobileQuickAuthDialog.qml:195
+#: qml/QuickAuthDialog.qml:605 qml/MobileQuickAuthDialog.qml:195
 #, kde-format
 msgid "Password…"
 msgstr "Mật khẩu…"
 
-#: qml/QuickAuthDialog.qml:663 qml/MobileQuickAuthDialog.qml:67
+#: qml/QuickAuthDialog.qml:651 qml/MobileQuickAuthDialog.qml:67
 #, kde-format
 msgid "Biometric authentication failed, please try again."
 msgstr "Xác thực sinh trắc học thất bại, vui lòng thử lại."
 
-#: qml/QuickAuthDialog.qml:685 qml/MobileQuickAuthDialog.qml:61
+#: qml/QuickAuthDialog.qml:673 qml/MobileQuickAuthDialog.qml:61
 #, kde-format
 msgid "Authentication failure, please try again."
 msgstr "Xác thực thất bại, vui lòng thử lại."
 
-#: qml/QuickAuthDialog.qml:731 qml/MobileQuickAuthDialog.qml:213
+#: qml/QuickAuthDialog.qml:719 qml/MobileQuickAuthDialog.qml:213
 #, kde-format
 msgid "Yes"
 msgstr "Có"
 
-#: qml/QuickAuthDialog.qml:739 qml/MobileQuickAuthDialog.qml:219
+#: qml/QuickAuthDialog.qml:727 qml/MobileQuickAuthDialog.qml:219
 #, kde-format
 msgid "No"
 msgstr "Không"
 
 #: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:117
-#: QuickAuthDialog.cpp:316
+#: QuickAuthDialog.cpp:306
 #, kde-format
 msgid "Authentication Required"
 msgstr "Yêu cầu xác thực"

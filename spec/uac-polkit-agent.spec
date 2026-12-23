@@ -1,6 +1,6 @@
 Name:           uac-polkit-agent
 Version:        45.0.0
-Release:        6%{?dist}
+Release:        7%{?dist}
 Summary:        UAC-style Polkit authentication agent for AeroShell
 
 License:        GPL-2.0-or-later
@@ -90,6 +90,9 @@ if [ $1 -eq 0 ]; then
 fi
 
 %changelog
+* Tue Dec 22 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-7
+- Fix PAM Prompt duplicate
+
 * Tue Dec 22 2026 KairikiFedora <13278297951@sina.cn> - 45.0.0-6
 - Add no password user authentication support
 - Ship the biometric and parallel password changes directly in the source

@@ -234,11 +234,6 @@ void QuickAuthDialog::showError(const QString &message)
     }
     m_theDialog->setProperty("inlineMessageType", Error);
     m_theDialog->setProperty("inlineMessageText", message);
-    if (m_passwordlessAccount) {
-        // Keep the reason visible; the generic failure notice would otherwise
-        // only appear after the whole PAM stack has finished.
-        m_theDialog->setProperty("pamMessage", message);
-    }
 }
 
 void QuickAuthDialog::showBiometricError()
@@ -280,11 +275,6 @@ void QuickAuthDialog::showInfo(const QString &message)
     }
     m_theDialog->setProperty("inlineMessageType", Information);
     m_theDialog->setProperty("inlineMessageText", message);
-    // The desktop dialog has no inline message area, so surface the PAM
-    // conversation as well. A passwordless confirmation keeps PAM running
-    // until pam_fprintd/howdy reports back, and without this text the dialog
-    // would look unresponsive while the biometric prompt is pending.
-    m_theDialog->setProperty("pamMessage", message);
 }
 
 PolkitQt1::Identity QuickAuthDialog::adminUserSelected() const

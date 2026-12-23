@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: polkit-kde-authentication-agent-1\n"
 "Report-Msgid-Bugs-To: https://gitgud.io/aeroshell/uac-polkit-agent/-/issues\n"
-"POT-Creation-Date: 2026-12-23 15:40+0800\n"
+"POT-Creation-Date: 2026-12-23 15:56+0800\n"
 "PO-Revision-Date: 2010-07-13 22:42+0800\n"
 "Last-Translator: Sharuzzaman Ahmat Raslan <sharuzzaman@gmail.com>\n"
 "Language-Team: Malay <kedidiemas@yahoogroups.com>\n"
@@ -23,28 +23,28 @@ msgstr ""
 msgid "User Account Control"
 msgstr "Kawalan Akaun Pengguna"
 
-#: qml/QuickAuthDialog.qml:261 qml/MobileQuickAuthDialog.qml:233
+#: qml/QuickAuthDialog.qml:257 qml/MobileQuickAuthDialog.qml:233
 #, kde-format
 msgid "ID:"
 msgstr "ID:"
 
-#: qml/QuickAuthDialog.qml:275 qml/MobileQuickAuthDialog.qml:237
+#: qml/QuickAuthDialog.qml:271 qml/MobileQuickAuthDialog.qml:237
 #, kde-format
 msgid "Vendor:"
 msgstr "Vendor:"
 
-#: qml/QuickAuthDialog.qml:305 qml/MobileQuickAuthDialog.qml:229
+#: qml/QuickAuthDialog.qml:301 qml/MobileQuickAuthDialog.qml:229
 #, kde-format
 msgid "Action:"
 msgstr "Tindakan:"
 
-#: qml/QuickAuthDialog.qml:336 qml/MobileQuickAuthDialog.qml:184
+#: qml/QuickAuthDialog.qml:332 qml/MobileQuickAuthDialog.qml:184
 #, kde-format
 msgid "If you have confirmed this change to your device, click Yes."
 msgstr ""
 "Jika anda telah mengesahkan perubahan ini pada peranti anda, klik “Ya”."
 
-#: qml/QuickAuthDialog.qml:338 qml/MobileQuickAuthDialog.qml:175
+#: qml/QuickAuthDialog.qml:334 qml/MobileQuickAuthDialog.qml:175
 #, kde-format
 msgid ""
 "To continue, type an administrator password and then click Yes, or complete "
@@ -53,43 +53,43 @@ msgstr ""
 "Untuk meneruskan, taip kata laluan pentadbir dan kemudian klik Ya, atau "
 "lengkapkan pengesahan biometrik."
 
-#: qml/QuickAuthDialog.qml:339
+#: qml/QuickAuthDialog.qml:335
 #, kde-format
 msgid "To continue, type an administrator password, and then click Yes."
 msgstr "Untuk meneruskan, taip kata laluan pentadbir, dan kemudian klik Ya."
 
-#: qml/QuickAuthDialog.qml:517 qml/MobileQuickAuthDialog.qml:155
+#: qml/QuickAuthDialog.qml:505 qml/MobileQuickAuthDialog.qml:155
 #, kde-format
 msgid "Switch…"
 msgstr "Tukar…"
 
-#: qml/QuickAuthDialog.qml:617 qml/MobileQuickAuthDialog.qml:195
+#: qml/QuickAuthDialog.qml:605 qml/MobileQuickAuthDialog.qml:195
 #, kde-format
 msgid "Password…"
 msgstr "Kata laluan…"
 
-#: qml/QuickAuthDialog.qml:663 qml/MobileQuickAuthDialog.qml:67
+#: qml/QuickAuthDialog.qml:651 qml/MobileQuickAuthDialog.qml:67
 #, kde-format
 msgid "Biometric authentication failed, please try again."
 msgstr "Pengesahan biometrik gagal, sila cuba lagi."
 
-#: qml/QuickAuthDialog.qml:685 qml/MobileQuickAuthDialog.qml:61
+#: qml/QuickAuthDialog.qml:673 qml/MobileQuickAuthDialog.qml:61
 #, kde-format
 msgid "Authentication failure, please try again."
 msgstr "Pengesahan gagal, sila cuba lagi."
 
-#: qml/QuickAuthDialog.qml:731 qml/MobileQuickAuthDialog.qml:213
+#: qml/QuickAuthDialog.qml:719 qml/MobileQuickAuthDialog.qml:213
 #, kde-format
 msgid "Yes"
 msgstr "Ya"
 
-#: qml/QuickAuthDialog.qml:739 qml/MobileQuickAuthDialog.qml:219
+#: qml/QuickAuthDialog.qml:727 qml/MobileQuickAuthDialog.qml:219
 #, kde-format
 msgid "No"
 msgstr "Tidak"
 
 #: qml/MobileQuickAuthDialog.qml:16 qml/MobileQuickAuthDialog.qml:117
-#: QuickAuthDialog.cpp:316
+#: QuickAuthDialog.cpp:306
 #, kde-format
 msgid "Authentication Required"
 msgstr "Pengesahan Diperlukan"
